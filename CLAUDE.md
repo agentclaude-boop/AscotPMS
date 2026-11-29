@@ -40,7 +40,7 @@ Next.js (App Router) · TypeScript strict · SQLite (better-sqlite3, WAL-Modus) 
 - Rechte werden serverseitig in jedem Service geprüft (`requirePermission`), nie nur in der Oberfläche.
 - Zeiten in UTC; das Hoteldatum ist ein eigenes Feld, das nur der Tagesabschluss wechselt. Der Tagesabschluss ist ein Knopf (ab 0 Uhr erlaubt) und läuft nie automatisch.
 - Verfügbarkeit wird in einer Transaktion geprüft: Doppelbelegung ist technisch unmöglich.
-- Unterschriften (AGB für alle Gäste, Meldeschein nur bei nicht-deutscher Staatsangehörigkeit) als PDF mit Zeitstempel am Aufenthalt; Meldescheine werden nach 15 Monaten per Job gelöscht. Sonst keine automatischen Löschfristen; Karteien und Kartendaten werden nur von Hand gelöscht.
+- Unterschriften (AGB für alle Gäste, Meldeschein nur bei nicht-deutscher Staatsangehörigkeit) als PDF mit Zeitstempel am Aufenthalt. Es gibt keine automatischen Löschfristen, auch nicht für Meldescheine (D-042); Karteien und Kartendaten werden nur von Hand gelöscht.
 - Keine automatische Bildschirmsperre; Abmelden beim Schichtwechsel von Hand.
 - Terminal: Version 1 bucht Kartenzahlungen von Hand mit Belegnummer; Phase 2 sendet nur den Betrag per ZVT ans Terminal. Nie Kartennummern ans Terminal übertragen, kein Zahlungs-Gateway, kein Zahlungslink (D-027).
 - Listen werden nie automatisch gedruckt; jeder Druck ist eine bewusste Aktion mit Vorschau.

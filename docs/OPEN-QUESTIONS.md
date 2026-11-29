@@ -28,6 +28,7 @@ Claude Code: Für jeden offenen Punkt mit Platzhaltern arbeiten (gekennzeichnet 
 | OQ-21 | Nexi Paygate / PayByLink | entfällt (D-027) | erledigt 30.11. |
 | OQ-15 | Reicht der Tagesabschluss als PDF für die Buchhaltung, oder wird ein Buchungsexport gebraucht? | Steuerberater | offen |
 | OQ-16 | Steuersätze Hund und Zustellbett bestätigen (D-012) | Steuerberater | offen |
+| OQ-23 | Meldescheine werden nicht gelöscht (D-042); § 30 Abs. 4 BMG verlangt die Vernichtung binnen drei Monaten nach Ablauf eines Jahres ab Anreise. Ist das Aufbewahren zulässig, oder braucht es in M4 eine Liste „Meldescheine älter als 15 Monate“ mit Löschknopf (von Hand, ohne Automatik)? | Steuerberater / Datenschutz | offen |
 
 ## Technische Klärungen
 

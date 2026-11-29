@@ -314,10 +314,10 @@ Ziel: Beim Kassieren schickt das Programm den Betrag an das Kartenterminal, der 
 | E-Rechnung | Pflicht für das Hotel ab 1.1.2027 (Umsatz über 800.000 €): jede Rechnung an ein Unternehmen als ZUGFeRD (EN 16931) |
 | KassenSichV | Jede festgeschriebene Rechnung und Kassenbewegung TSE-signiert (Cloud-TSE), Belegangaben, DSFinV-K-Export, Kassenmeldung ans Finanzamt vor Go-live |
 | Kartendaten | Nur Nummer, Ablauf, Inhaber; nie CVV; verschlüsselt; Zugriff beschränkt und protokolliert; Löschbutton; Freigabe laut Nexi-Händlervertrag (PCI DSS) klären |
-| Meldeschein | Nur bei nicht-deutscher Staatsangehörigkeit; Pflichtfelder laut BMG; Unterschrift am Tablet; Löschung nach 15 Monaten automatisch |
+| Meldeschein | Nur bei nicht-deutscher Staatsangehörigkeit; Pflichtfelder laut BMG; Unterschrift am Tablet; keine automatische Löschung (D-042, Klärung OQ-23) |
 | AGB | Unterschrift jedes Gastes am Tablet beim Check-in; AGB-Text mit Versionen; PDF am Aufenthalt |
 | Beherbergungsstatistik | Monatsbericht Ankünfte/Übernachtungen nach Wohnsitzland |
-| DSGVO | Auskunft/Export, manuelles Löschen/Anonymisieren, Zugriffskontrolle, keine automatischen Fristen außer Meldeschein |
+| DSGVO | Auskunft/Export, manuelles Löschen/Anonymisieren, Zugriffskontrolle, keine automatischen Fristen (D-042) |
 | Kurtaxe | Keine in Remscheid |
 
 ---
