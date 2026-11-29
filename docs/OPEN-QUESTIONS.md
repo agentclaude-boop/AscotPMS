@@ -33,7 +33,8 @@ Claude Code: Für jeden offenen Punkt mit Platzhaltern arbeiten (gekennzeichnet 
 
 | Nr. | Frage | Status |
 | --- | --- | --- |
-| OQ-17 | Entwicklungsrechner: Windows (mit WSL?) oder Mac; Node 22, Git, pnpm vorhanden? | offen |
+| OQ-17 | Entwicklungsrechner: Windows (mit WSL?) oder Mac; Node 22, Git, pnpm vorhanden? | teilweise: gebaut wird in Claude Code in einer Linux-Umgebung (30.11.); offen bleibt ein Windows-Rechner mit Node 22, pnpm und Git für die Abnahme des Dienstes in M1 |
 | OQ-18 | Tablet-Modell für Unterschriften (Android oder iPad) und WLAN-Erreichbarkeit des PCs (feste IP) | offen |
 | OQ-19 | Anzahl Personen je Rolle (Rezeption, Housekeeping-Leitung, Buchhaltung) für die Seed-Benutzer | offen |
 | OQ-20 | Zweite Testperson ab M4 | offen |
+| OQ-22 | Zimmer-Stammdaten: Etage, Bettenzahl, Zustellbett möglich, Ausstattung je Zimmer (Betten werden für die Beherbergungsstatistik gebraucht) | offen |
