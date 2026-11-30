@@ -40,6 +40,9 @@ if (flags.dryRun) {
       step('Dienst läuft.');
       resolve();
     });
+    svc.on('invalidinstallation', () => {
+      reject(new Error('Unvollständige Dienst-Installation gefunden. Bitte erst `pnpm service:uninstall` ausführen, dann erneut `pnpm build:service`.'));
+    });
     svc.on('error', reject);
     svc.install();
   });

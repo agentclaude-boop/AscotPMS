@@ -19,9 +19,11 @@ step('5/5 Dienst neu starten');
 if (flags.dryRun) step('Dienst "AscotPMS" stoppen und starten');
 else {
   const svc = await loadService();
-  await new Promise((resolve) => {
+  await new Promise((resolve, reject) => {
     svc.once('stop', () => svc.start());
+    svc.once('alreadystopped', () => svc.start());
     svc.once('start', resolve);
+    svc.once('error', reject);
     svc.stop();
   });
 }

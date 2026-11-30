@@ -6,6 +6,9 @@ coverage/
 next-env.d.ts
 *.tsbuildinfo
 
+# Verwaltungsdateien des Windows-Dienstes (node-windows/winsw)
+/scripts/service/daemon/
+
 # Laufzeitdaten (Datenbank, Archiv, Sicherungen, Logs, config.json mit Schlüsseln)
 /data/
 /.e2e-data/
