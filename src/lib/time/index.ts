@@ -61,3 +61,35 @@ export function formatDay(day: string): string {
   const [y, m, d] = day.split('-');
   return `${d}.${m}.${y}`;
 }
+
+/**
+ * Beginn eines Kalendertags in Hotel-Ortszeit als UTC-Zeitpunkt (für Filter nach Tag).
+ * Berücksichtigt Sommer- und Winterzeit.
+ */
+export function zonedDayStartUtc(day: string): Date {
+  const [y, m, d] = day.split('-').map(Number) as [number, number, number];
+  const guess = Date.UTC(y, m - 1, d);
+  // Abstand zwischen Ortszeit und UTC zu diesem Zeitpunkt bestimmen und abziehen.
+  const offsetAt = (instant: number) => {
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: HOTEL_TIME_ZONE,
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hourCycle: 'h23',
+    }).formatToParts(new Date(instant));
+    const get = (type: string) => Number(parts.find((p) => p.type === type)?.value);
+    return Date.UTC(get('year'), get('month') - 1, get('day'), get('hour'), get('minute'), get('second')) - instant;
+  };
+  let result = guess - offsetAt(guess);
+  result = guess - offsetAt(result);
+  return new Date(result);
+}
+
+export function addDays(day: string, days: number): string {
+  const [y, m, d] = day.split('-').map(Number) as [number, number, number];
+  return new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10);
+}

@@ -1,4 +1,4 @@
-import { and, desc, eq, gte, lt, type SQL } from 'drizzle-orm';
+import { and, desc, eq, gte, isNull, lt, type SQL } from 'drizzle-orm';
 import { newId } from '../db/columns';
 import type { Tx } from '../db/client';
 import { actorUserId, type ServiceContext } from '../service/context';
@@ -57,6 +57,8 @@ export interface AuditFilter {
   /** ausschließlich */
   toIso?: string;
   userId?: string;
+  /** Nur Einträge ohne Benutzer (Seed, Jobs). */
+  systemOnly?: boolean;
   entityType?: string;
   entityId?: string;
   action?: string;
@@ -69,6 +71,7 @@ export function queryAudit(tx: Tx, filter: AuditFilter): AuditRow[] {
   if (filter.fromIso) conditions.push(gte(auditLog.at, filter.fromIso));
   if (filter.toIso) conditions.push(lt(auditLog.at, filter.toIso));
   if (filter.userId) conditions.push(eq(auditLog.userId, filter.userId));
+  if (filter.systemOnly) conditions.push(isNull(auditLog.userId));
   if (filter.entityType) conditions.push(eq(auditLog.entityType, filter.entityType));
   if (filter.entityId) conditions.push(eq(auditLog.entityId, filter.entityId));
   if (filter.action) conditions.push(eq(auditLog.action, filter.action));

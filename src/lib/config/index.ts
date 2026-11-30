@@ -6,7 +6,8 @@ import path from 'node:path';
  * ASCOT_DATA_DIR), in der Entwicklung ./data. config.json wird nicht mitgesichert.
  */
 export function dataDir(): string {
-  return path.resolve(process.env.ASCOT_DATA_DIR ?? path.join(process.cwd(), 'data'));
+  // Laufzeitpfad, nicht Teil des Builds (D-033).
+  return path.resolve(/*turbopackIgnore: true*/ process.env.ASCOT_DATA_DIR ?? path.join(process.cwd(), 'data'));
 }
 
 export interface DataPaths {
@@ -37,28 +38,4 @@ export function ensureDataDirs(paths: DataPaths = dataPaths()): void {
   }
 }
 
-/** Technische Konfiguration, die vor der Datenbank gebraucht wird. Alles Fachliche steht in der DB. */
-export interface AppConfig {
-  host: string;
-  port: number;
-}
-
-const DEFAULT_CONFIG: AppConfig = { host: '127.0.0.1', port: 3000 };
-
-export function loadConfig(paths: DataPaths = dataPaths()): AppConfig {
-  let fileConfig: Partial<AppConfig> = {};
-  if (fs.existsSync(paths.configFile)) {
-    fileConfig = JSON.parse(fs.readFileSync(paths.configFile, 'utf8')) as Partial<AppConfig>;
-  }
-  const config = { ...DEFAULT_CONFIG, ...fileConfig };
-  if (process.env.ASCOT_PORT) config.port = Number(process.env.ASCOT_PORT);
-  if (process.env.ASCOT_HOST) config.host = process.env.ASCOT_HOST;
-  return config;
-}
-
-/** Legt config.json mit Standardwerten an, falls sie fehlt. Bestehende Werte bleiben unberührt. */
-export function writeDefaultConfig(paths: DataPaths = dataPaths()): boolean {
-  if (fs.existsSync(paths.configFile)) return false;
-  fs.writeFileSync(paths.configFile, JSON.stringify(DEFAULT_CONFIG, null, 2) + '\n', 'utf8');
-  return true;
-}
+// Port und Adresse stehen in config.json und werden von scripts/service/lib.mjs gelesen.
