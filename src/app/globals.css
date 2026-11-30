@@ -1,0 +1,49 @@
+@import 'tailwindcss';
+
+/*
+ * Ruhige Palette: Weiß, warmes Grau, eine dunkle Akzentfarbe.
+ * TODO(OQ-3): Akzentfarbe aus dem Logo übernehmen (D-041), nur --color-accent ändern.
+ */
+@theme {
+  --color-background: #ffffff;
+  --color-surface: #f6f5f3;
+  --color-zebra: #faf9f7;
+  --color-border: #e3e0db;
+  --color-foreground: #1f1d1a;
+  --color-muted: #6b665f;
+  --color-accent: #2f3b42;
+  --color-accent-hover: #3d4c55;
+  --color-accent-foreground: #ffffff;
+  --color-success: #2e6b3d;
+  --color-success-soft: #e8f1ea;
+  --color-warning: #85651a;
+  --color-warning-soft: #f6efdc;
+  --color-danger: #9a2f2f;
+  --color-danger-soft: #f7e7e6;
+
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+html,
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

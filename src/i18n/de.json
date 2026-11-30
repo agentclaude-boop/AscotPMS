@@ -25,5 +25,355 @@
     "retentionDays": "1 bis 365 Tage",
     "absolutePath": "Vollständiger Pfad, z. B. E:\\Sicherung",
     "unexpected": "Unerwarteter Fehler. Der Vorgang wurde nicht gespeichert. Details stehen im Protokoll."
+  },
+  "app": {
+    "name": "AscotPMS",
+    "description": "Hotelverwaltung Hotel Ascot Remscheid"
+  },
+  "common": {
+    "save": "Speichern",
+    "saving": "Wird gespeichert …",
+    "saved": "Gespeichert.",
+    "edit": "Bearbeiten",
+    "yes": "ja",
+    "no": "nein"
+  },
+  "nav": {
+    "label": "Hauptnavigation",
+    "groups": {
+      "work": "Betrieb",
+      "administration": "Verwaltung"
+    },
+    "cockpit": "Cockpit",
+    "rooms": "Zimmer",
+    "company": "Firmendaten",
+    "users": "Benutzer",
+    "roles": "Rollen und Rechte",
+    "backup": "Sicherung",
+    "audit": "Änderungsprotokoll",
+    "health": "Systemstatus"
+  },
+  "shell": {
+    "hotelDate": "Hoteldatum",
+    "logout": "Abmelden"
+  },
+  "login": {
+    "subtitle": "Bitte melden Sie sich an.",
+    "login": "Login",
+    "password": "Passwort",
+    "submit": "Anmelden",
+    "pending": "Wird geprüft …",
+    "invalid": "Login oder Passwort ist falsch.",
+    "locked": "Zu viele Fehlversuche. Anmeldung wieder möglich ab {time} Uhr."
+  },
+  "accessDenied": {
+    "title": "Kein Zugriff",
+    "text": "Für diese Seite fehlt Ihnen das Recht „{permission}“. Wenden Sie sich an den Admin."
+  },
+  "notFound": {
+    "title": "Seite nicht gefunden",
+    "text": "Diese Adresse gibt es nicht oder der Eintrag wurde nicht gefunden.",
+    "back": "Zum Cockpit"
+  },
+  "errorPage": {
+    "title": "Die Seite konnte nicht geladen werden",
+    "text": "Es ist ein Fehler aufgetreten. Es wurde nichts geändert. Details stehen im Protokoll.",
+    "retry": "Erneut versuchen"
+  },
+  "cockpit": {
+    "title": "Cockpit",
+    "description": "Hoteldatum {date}",
+    "tasks": {
+      "title": "Aufgaben",
+      "none": "Keine offenen Aufgaben.",
+      "urgent": "dringend",
+      "open": "offen",
+      "backupOverdue": "Seit mehr als 26 Stunden keine erfolgreiche Sicherung.",
+      "backupFailed": "Die letzte Sicherung ist fehlgeschlagen.",
+      "companyIncomplete": "Firmendaten unvollständig: {count} Angaben fehlen noch für Rechnungen und Briefkopf."
+    },
+    "system": {
+      "title": "System",
+      "database": "Datenbank",
+      "lastBackup": "Letzte Sicherung",
+      "tse": "TSE",
+      "details": "Systemstatus öffnen"
+    },
+    "house": {
+      "title": "Haus",
+      "rooms": "Zimmer aktiv",
+      "categories": "Kategorien",
+      "later": "Anreisen, Abreisen und freie Zimmer je Kategorie erscheinen hier ab Meilenstein M2."
+    }
+  },
+  "account": {
+    "title": "Mein Konto",
+    "description": "{name} · Login {login} · Rolle {role}",
+    "mustChange": "Sie haben sich mit einem Startpasswort angemeldet. Bitte vergeben Sie jetzt ein eigenes Passwort; erst danach stehen die übrigen Funktionen zur Verfügung.",
+    "changePassword": "Passwort ändern",
+    "currentPassword": "Bisheriges Passwort",
+    "newPassword": "Neues Passwort",
+    "repeatPassword": "Neues Passwort wiederholen",
+    "passwordHint": "Mindestens 8 Zeichen",
+    "passwordChanged": "Passwort geändert. Andere Sitzungen dieses Benutzers wurden abgemeldet."
+  },
+  "users": {
+    "title": "Benutzer",
+    "description": "Benutzer werden nie gelöscht, nur deaktiviert. Jede Änderung steht im Änderungsprotokoll.",
+    "newUser": "Neuer Benutzer",
+    "list": "Alle Benutzer",
+    "create": "Anlegen",
+    "created": "Benutzer angelegt. Er muss das Startpasswort bei der ersten Anmeldung ändern.",
+    "loginHint": "Kleinbuchstaben, z. B. anna.m",
+    "startPasswordHint": "Mindestens 8 Zeichen; wird bei der ersten Anmeldung geändert",
+    "fields": {
+      "displayName": "Name",
+      "login": "Login",
+      "role": "Rolle",
+      "status": "Status",
+      "lastLogin": "Letzte Anmeldung",
+      "startPassword": "Startpasswort",
+      "newStartPassword": "Neues Startpasswort"
+    },
+    "active": "aktiv",
+    "inactive": "deaktiviert",
+    "mustChange": "Passwortwechsel offen",
+    "detailDescription": "Login {login} · Rolle {role}",
+    "back": "Zurück zur Liste",
+    "editSection": "Name und Rolle",
+    "resetPassword": "Passwort zurücksetzen",
+    "resetDescription": "Vergibt ein neues Startpasswort und meldet alle Sitzungen dieses Benutzers ab.",
+    "resetHint": "Mindestens 8 Zeichen; dem Benutzer persönlich mitteilen",
+    "resetConfirm": "Passwort wirklich zurücksetzen? Der Benutzer wird überall abgemeldet.",
+    "passwordReset": "Passwort zurückgesetzt. Der Benutzer muss es bei der nächsten Anmeldung ändern.",
+    "activeDescription": "Deaktivierte Benutzer können sich nicht anmelden; ihre Einträge im Änderungsprotokoll bleiben erhalten.",
+    "deactivate": "Deaktivieren",
+    "activate": "Wieder aktivieren",
+    "deactivateConfirm": "Benutzer wirklich deaktivieren? Er wird sofort abgemeldet.",
+    "deactivated": "Benutzer deaktiviert und abgemeldet.",
+    "activated": "Benutzer wieder aktiviert."
+  },
+  "roles": {
+    "title": "Rollen und Rechte",
+    "description": "Rechte je Rolle. Die Prüfung erfolgt immer auf dem Server. Änderungen wirken sofort für alle Benutzer der Rolle.",
+    "permission": "Recht",
+    "save": "Rechte speichern",
+    "saved": "Rechte gespeichert."
+  },
+  "permissions": {
+    "groups": {
+      "reservations": "Reservierung und Front Office",
+      "billing": "Rechnung und Kasse",
+      "masterData": "Stammdaten",
+      "guests": "Gäste und Kartendaten",
+      "housekeeping": "Housekeeping",
+      "reports": "Berichte und Exporte",
+      "administration": "Verwaltung"
+    },
+    "codes": {
+      "reservations_write": "Reservierungen anlegen, ändern, stornieren",
+      "offers_write": "Angebote schreiben und senden",
+      "frontoffice_checkin": "Check-in, Check-out, Unterschriften",
+      "billing_invoice_create": "Rechnungen erstellen und festschreiben",
+      "billing_invoice_cancel": "Rechnungen stornieren, Gutschriften",
+      "billing_discount": "Rabatt bis zur Grenze (10 %)",
+      "billing_discount_unlimited": "Rabatt ohne Grenze",
+      "cash_manage": "Barkasse und Kassenbuch führen",
+      "cash_read": "Kassenbuch lesen",
+      "pricelists_write": "Preislisten und Artikel pflegen",
+      "rooms_write": "Zimmer-Stammdaten pflegen",
+      "cards_view": "Kartendaten vollständig sehen",
+      "cards_delete": "Kartendaten löschen",
+      "guests_delete": "Gästekarteien löschen",
+      "housekeeping_lists": "Putzliste und Kontrollliste",
+      "payroll_run": "Akkordlohn abrechnen",
+      "payroll_read": "Akkordlohn-Abrechnung lesen",
+      "imports_run": "OTA-Import und Abgleich",
+      "day_close": "Tagesabschluss auslösen",
+      "reports_daily": "Tagesberichte",
+      "reports_housekeeping": "Housekeeping-Berichte",
+      "reports_finance": "Finanzberichte",
+      "exports_day_close": "Tagesabschluss exportieren",
+      "exports_run": "Alle Exporte (DSFinV-K, Statistik)",
+      "audit_read": "Änderungsprotokoll lesen",
+      "users_admin": "Benutzer und Rollen verwalten, TSE und Kasse einrichten",
+      "migration_run": "Altdaten übernehmen",
+      "backup_restore": "Sicherung wiederherstellen",
+      "settings_write": "Einstellungen ändern",
+      "settings_number_ranges": "Nummernkreise ändern"
+    }
+  },
+  "company": {
+    "title": "Firmendaten",
+    "description": "Erscheinen im Briefkopf und auf allen Dokumenten.",
+    "missingHint": "fehlt noch (OQ-3)",
+    "logoHint": "Das Logo wird ergänzt, sobald es als Vektordatei vorliegt (OQ-3). Bis dahin nutzt die Oberfläche eine neutrale Akzentfarbe.",
+    "groups": {
+      "company": "Hotel und Gesellschaft",
+      "address": "Anschrift",
+      "contact": "Kontakt",
+      "tax": "Steuer und Handelsregister",
+      "bank": "Bankverbindung"
+    },
+    "fields": {
+      "hotelName": "Name des Hotels",
+      "legalName": "Gesellschaft",
+      "managingDirectors": "Geschäftsführung",
+      "street": "Straße und Hausnummer",
+      "zip": "PLZ",
+      "city": "Ort",
+      "country": "Land (ISO-Code)",
+      "phone": "Telefon",
+      "email": "E-Mail",
+      "website": "Website",
+      "taxNumber": "Steuernummer",
+      "vatId": "USt-IdNr.",
+      "registerCourt": "Registergericht",
+      "registerNumber": "Handelsregisternummer",
+      "bankName": "Bank",
+      "iban": "IBAN",
+      "bic": "BIC"
+    }
+  },
+  "rooms": {
+    "title": "Zimmer",
+    "description": "{count} Zimmer. Jedes Zimmer ist in jeder Kategorie belegbar; die Kategorie wird an der Reservierung gewählt.",
+    "rooms": "Zimmer",
+    "categories": "Kategorien",
+    "missingHint": "Etage, Betten und Zustellbett werden ergänzt, sobald die Angaben vorliegen (OQ-22). Bearbeiten folgt mit M2.",
+    "categoriesHint": "Die Liste ist ab M2 in den Einstellungen änderbar.",
+    "active": "aktiv",
+    "inactive": "inaktiv",
+    "fields": {
+      "number": "Nummer",
+      "floor": "Etage",
+      "beds": "Betten",
+      "extraBed": "Zustellbett",
+      "status": "Status",
+      "code": "Code",
+      "name": "Name",
+      "occupancy": "Belegung"
+    }
+  },
+  "backup": {
+    "title": "Sicherung",
+    "description": "Ziel 1: {dir}. Die Datenbank wird konsistent kopiert, das Dokumentarchiv abgeglichen, die Einstellungen als Datei beigelegt. Der Schlüssel für Kartendaten wird nicht gesichert.",
+    "now": "Jetzt sichern",
+    "nowDescription": "Erstellt sofort eine Sicherung in allen Zielen.",
+    "running": "Sicherung läuft …",
+    "done": "Sicherung erstellt.",
+    "settings": "Zeitplan und Ziele",
+    "secondaryHint": "Optional, empfohlen: USB-Platte oder Cloud-Ordner. Leer lassen für kein zweites Ziel.",
+    "fields": {
+      "time": "Uhrzeit (täglich)",
+      "retentionDays": "Aufbewahrung (Tage)",
+      "secondaryPath": "Zweites Ziel (Ordner)"
+    },
+    "history": "Verlauf",
+    "noRuns": "Noch keine Sicherung.",
+    "ok": "erfolgreich",
+    "failed": "fehlgeschlagen",
+    "checksum": "SHA-256 {sha} …",
+    "columns": {
+      "at": "Zeitpunkt",
+      "kind": "Anlass",
+      "target": "Ziel",
+      "status": "Status",
+      "size": "Größe",
+      "file": "Datei / Fehler"
+    },
+    "kinds": {
+      "schedule": "planmäßig",
+      "manual": "von Hand",
+      "pre_migration": "vor Migration"
+    },
+    "targets": {
+      "primary": "Ziel 1",
+      "secondary": "Ziel 2"
+    }
+  },
+  "health": {
+    "title": "Systemstatus",
+    "description": "Stand {at}",
+    "ok": "in Ordnung",
+    "warning": "prüfen",
+    "error": "Fehler",
+    "never": "noch keine",
+    "unknown": "unbekannt",
+    "notConfigured": "nicht eingerichtet",
+    "databaseOk": "erreichbar",
+    "diskDetail": "{free} frei von {total}",
+    "backupDetail": "{at} · {file}",
+    "tseLater": "Die TSE wird mit Meilenstein M5 eingerichtet.",
+    "emailLater": "Der E-Mail-Versand wird mit Meilenstein M6 eingerichtet.",
+    "rows": {
+      "database": "Datenbank",
+      "disk": "Speicherplatz (Datenordner)",
+      "backup": "Letzte Sicherung",
+      "tse": "TSE",
+      "email": "E-Mail-Warteschlange",
+      "version": "Programmversion",
+      "dataDir": "Datenordner"
+    },
+    "columns": {
+      "check": "Prüfung",
+      "status": "Status",
+      "detail": "Angabe"
+    }
+  },
+  "audit": {
+    "title": "Änderungsprotokoll",
+    "description": "Jede schreibende Aktion mit Benutzer, Zeit und Vorher/Nachher. Einträge können nicht geändert oder gelöscht werden.",
+    "system": "System",
+    "empty": "Keine Einträge für diese Auswahl.",
+    "noDetails": "Keine Feldangaben.",
+    "showDetails": "Details",
+    "changedFields": "Geändert: {fields}",
+    "field": "Feld",
+    "before": "Vorher",
+    "after": "Nachher",
+    "ip": "Adresse {ip}",
+    "page": "Seite {page}",
+    "newer": "Neuere Einträge",
+    "older": "Ältere Einträge",
+    "filter": {
+      "from": "Von",
+      "to": "Bis",
+      "user": "Benutzer",
+      "entity": "Bereich",
+      "action": "Aktion",
+      "all": "alle",
+      "apply": "Filtern",
+      "reset": "Zurücksetzen"
+    },
+    "columns": {
+      "at": "Zeitpunkt",
+      "user": "Benutzer",
+      "entity": "Bereich",
+      "action": "Aktion",
+      "details": "Vorher / Nachher"
+    },
+    "entities": {
+      "user": "Benutzer",
+      "role": "Rolle",
+      "session": "Anmeldung",
+      "setting": "Einstellung",
+      "room": "Zimmer",
+      "room_category": "Kategorie",
+      "hotel_date": "Hoteldatum",
+      "backup": "Sicherung"
+    },
+    "actions": {
+      "create": "angelegt",
+      "update": "geändert",
+      "login": "angemeldet",
+      "logout": "abgemeldet",
+      "login_failed": "Anmeldung fehlgeschlagen",
+      "activate": "aktiviert",
+      "deactivate": "deaktiviert",
+      "password_reset": "Passwort zurückgesetzt",
+      "password_change": "Passwort geändert",
+      "run": "ausgeführt"
+    }
   }
 }
