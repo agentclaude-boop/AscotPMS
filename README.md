@@ -8,7 +8,7 @@ Voraussetzungen: Node.js 24 LTS (22 LTS geht auch, D-053), pnpm 10.
 
 ```bash
 pnpm install
-pnpm db:seed -- --test-users
+pnpm db:seed -- --test-users --demo
 pnpm dev
 ```
 
@@ -20,10 +20,11 @@ Einmalig `pnpm exec next telemetry disable` (keine Nutzungsdaten an Vercel, D-05
 | `pnpm e2e` | Build und Playwright-Klickstrecken (eigener Datenordner `.e2e-data`) |
 | `pnpm db:generate` | Migration aus geänderten `schema.ts` erzeugen |
 | `pnpm db:migrate` | Migrationen anwenden (vorher Sicherung) |
-| `pnpm db:seed` | Grunddaten anlegen; `-- --test-users` für Testbenutzer |
+| `pnpm db:seed` | Grunddaten anlegen; `-- --test-users` für Testbenutzer, `-- --demo` für Beispielpreise, Beispiel-Firma und Gäste |
 | `pnpm backup:now` | Sicherung sofort |
 | `pnpm build:service` | Einrichtung als Windows-Dienst (siehe `docs/abnahme/M1.md`, Teil A); `-- --dry-run` zeigt nur an |
-| `pnpm service:update` | Update auf dem Rezeptions-PC |
+| `pnpm service:update` | Update auf dem Rezeptions-PC (stoppt und startet den Dienst) |
+| `pnpm service:shortcut` | Verknüpfung auf Desktop und im Startmenü neu anlegen |
 
 ## Aufbau
 

@@ -2,6 +2,26 @@
 
 Format: je Meilenstein ein Abschnitt, neueste oben. Der Git-Tag steht in Klammern.
 
+## M2 – Stammdaten, Preislisten, Zimmerplan (`m2`) – 30.11.2026
+
+### Neu
+- Zimmerplan: 40 Zimmer und Zeile „nicht zugeteilt“ × Tage, Zoom 1 Woche bis 3 Monate, Hoteldatum, Wochenenden, Feiertage NRW und Sperren markiert; Verschieben per Maus oder Tastatur, Verlängern/Verkürzen am Rand, Markieren freier Felder öffnet die Schnellanlage; optimistische Änderung mit Rücknahme bei Konflikt.
+- Schnellanlage im Dialog: Gastsuche beim Tippen, neuer Gast mit Wohnsitzland und Staatsangehörigkeit, Kategorie, Zimmer oder nicht zugeteilt, Personen, Frühstück, Status (bestätigt, Option mit Ablauf, Anfrage), Quelle, Firma, Preisliste, Preis je Nacht sichtbar und änderbar.
+- Reservierungen mit einem oder mehreren Zimmern; Nummer fortlaufend ab 1 mit Kennbuchstabe E (Einzel), S (Sammel), G (Gruppe ab M3).
+- Reservierungsmaske: Gast, Buchung, Zimmer mit Zeitraum und Preisen je Nacht, Status, Stornobedingungen, Verlauf; Bestätigen, Option, Zimmer hinzufügen und stornieren, Preise von Hand oder neu berechnen, Storno mit Gebührenvorschlag, No-Show.
+- Überbuchungsschutz in der Datenbank (eindeutig je Zimmer und Nacht) plus Hauskapazität für nicht zugeteilte Aufenthalte.
+- Preislisten: Standard, Messe/Ereignis und Firma mit Gültigkeit und Priorität; Perioden je Kategorie mit Wochentagen und Mindestaufenthalt; Massenänderung mit Teilung bestehender Perioden; Kopieren; Kalender; Storno- und No-Show-Regeln.
+- Stammdaten: Zimmer bearbeiten, Kategorien, Sperren OOO/OOS; Artikel mit Steuercode, Aufteilung (Frühstück 85/15) und Rechnungstext; Steuersätze mit Gültigkeit; Nummernkreise; Firmen; Gäste (schmal, Profil folgt mit M3).
+- Reservierungsliste mit Suche (Name, Nummer mit/ohne Buchstabe, Portal-Nummer), Kategoriespiegel, Buchungsjournal, Cockpit mit Anreisen, Abreisen, freien Zimmern und Aufgaben (abgelaufene Optionen, keine Preisliste, Artikel ohne Preis).
+- Tastaturkürzel N (neue Reservierung) und / (Suche).
+- Demo-Daten mit Beispielpreisen: `pnpm db:seed -- --demo`.
+
+### Geändert
+- `pnpm service:update` stoppt den Dienst vor Installation und Build und startet ihn danach (D-078).
+
+### Entscheidungen
+- D-056 bis D-078 in `docs/DECISIONS.md`, darunter D-070 (Reservierungsnummer E/S/G ab 1).
+
 ## M1 – Grundgerüst (`m1`) – 30.11.2026
 
 ### Neu

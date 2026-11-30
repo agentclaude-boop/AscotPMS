@@ -25,8 +25,15 @@ Diese Dokumentation beschreibt, wie mit AscotPMS steuerlich relevante Daten erfa
 - Nur der Admin ändert Rechte und Benutzer. Jede Änderung steht im Änderungsprotokoll.
 - Die Rechteprüfung erfolgt bei jedem Vorgang auf dem Server, unabhängig von der Oberfläche.
 
-### 2.3 Reservierung, Rechnung, Kasse, Tagesabschluss
-Folgt mit M2 (Reservierung), M4 (Tagesabschluss) und M5 (Rechnung, Barkasse, TSE).
+### 2.3 Reservierung (seit M2)
+- Reservierungen werden im Zimmerplan oder über „Neue Reservierung“ angelegt. Jede Reservierung bekommt eine fortlaufende Nummer aus dem Nummernkreis (ab 1, ohne Lücken, Vergabe in der Transaktion); der Kennbuchstabe zeigt die Art (E Einzel-, S Sammelreservierung, G Gruppe).
+- Preise je Nacht kommen aus der Preisliste mit der höchsten Priorität (Standard, Messe, Firmenliste der gebuchten Firma) oder werden von Hand gesetzt; jede Nacht speichert Preis, Quelle und Preisliste.
+- Die Stornobedingungen werden bei der Buchung an die Reservierung kopiert; spätere Änderungen der Preisliste wirken nicht rückwirkend.
+- Reservierungen werden nie gelöscht: Storno und No-Show sind Status mit Grund, Zeitpunkt und vorgeschlagener bzw. angepasster Gebühr. Zimmer werden dabei freigegeben.
+- Jede Änderung (anlegen, ändern, verschieben, verlängern, Preise, Status) steht im Änderungsprotokoll; das Buchungsjournal zeigt sie in zeitlicher Folge.
+
+### 2.4 Rechnung, Kasse, Tagesabschluss
+Folgt mit M4 (Tagesabschluss) und M5 (Rechnung, Barkasse, TSE).
 
 ## 3. Technische Systemdokumentation
 
@@ -35,7 +42,9 @@ Folgt mit M2 (Reservierung), M4 (Tagesabschluss) und M5 (Rechnung, Barkasse, TSE
 - Datenbank: SQLite-Datei `C:\ProgramData\AscotPMS\db\ascotpms.db`, Zugriff ausschließlich über das Programm. Schemaänderungen nur über nummerierte Migrationen (`drizzle/`), die nachträglich nie geändert werden.
 - Identifikation: jeder Datensatz hat eine eindeutige ID (ULID) und die Felder angelegt am/von, geändert am/von.
 - Zeit: alle Zeitpunkte in UTC; angezeigt wird Ortszeit Remscheid. Das Hoteldatum (Geschäftstag) ist ein eigenes Feld, das nur der Tagesabschluss weiterschaltet (ab M4).
-- Geldbeträge werden als ganze Cent gespeichert (ab M2/M5).
+- Geldbeträge werden als ganze Cent gespeichert, Prozentsätze als Basispunkte (700 = 7,00 %); Anteile werden kaufmännisch gerundet.
+- Steuersätze stehen mit Gültigkeitszeitraum in der Datenbank. Artikel verweisen auf einen Steuercode; maßgeblich ist der Satz am Leistungstag. Eine Satzänderung ist ein neuer Eintrag ab Datum, ältere Zeiträume bleiben unverändert.
+- Nummernkreise (Reservierungen; ab M5 Rechnungen) vergeben Nummern in derselben Transaktion wie den Vorgang. Wird der Vorgang abgebrochen, ist die Nummer nicht verbraucht. Die nächste Nummer kann nicht verkleinert werden; Format und Startwert ändert nur der Admin.
 - Einstellungen (Firmendaten, Sicherung, später Steuersätze, Nummernkreise, TSE) stehen in der Datenbank, nicht im Programmcode.
 
 ### 3.2 Änderungsprotokoll (seit M1)
@@ -52,7 +61,7 @@ Folgt mit M5 (Festschreibung, Datenbank-Trigger, Storno nur per Gutschrift, PDF-
 
 ### 4.1 Installation und Update (seit M1)
 - Installation: `pnpm build:service` als Administrator. Legt den Datenordner `C:\ProgramData\AscotPMS\` an, baut das Programm, richtet die Datenbank ein, legt den Benutzer `admin` mit Einmal-Passwort an, registriert den Windows-Dienst „AscotPMS“ (Autostart, Neustart nach Absturz) und eine Desktop-Verknüpfung.
-- Update: `pnpm service:update`. Ablauf: Sicherung → neuer Programmstand → Build → Migrationen (mit erneuter Sicherung davor) → Neustart des Dienstes.
+- Update: `pnpm service:update`. Ablauf: Sicherung → Dienst stoppen → neuer Programmstand → Abhängigkeiten → Build → Migrationen (mit erneuter Sicherung davor) → Dienst starten.
 - Jede Programmversion ist ein Git-Tag (`m1`, `m2`, …); Änderungen stehen in `CHANGELOG.md`.
 
 ### 4.2 Datensicherung (seit M1)
@@ -76,7 +85,9 @@ Folgt mit M5 (Festschreibung, Datenbank-Trigger, Storno nur per Gutschrift, PDF-
 | Nachvollziehbarkeit | Änderungsprotokoll nur anfügbar, mit Vorher/Nachher | M1 |
 | Schutz der Verwaltung | Der letzte aktive Admin kann weder deaktiviert noch herabgestuft werden; die Rolle Admin behält das Verwaltungsrecht | M1 |
 | Datensicherung | Täglich mit Prüfsumme, Überwachung im Cockpit | M1 |
-| Lückenlose Rechnungsnummern | Vergabe in einer Transaktion | folgt mit M5 |
+| Keine Doppelbelegung | Eindeutiger Datenbank-Index je Zimmer und Nacht, Hauskapazität je Nacht | M2 |
+| Lückenlose Nummern | Vergabe in der Transaktion des Vorgangs; Nummer nicht verkleinerbar | M2 (Reservierung), M5 (Rechnung) |
+| Nachvollziehbare Preise | Je Nacht Preis, Quelle und Preisliste gespeichert; Stornobedingungen als Snapshot | M2 |
 | Unveränderbare Rechnungen | Festschreibung, Trigger, Storno per Gutschrift | folgt mit M5 |
 | Kassensicherung | TSE-Signatur jedes Kassenvorgangs | folgt mit M5 |
 
@@ -90,3 +101,4 @@ Folgt mit M5 (Festschreibung, Datenbank-Trigger, Storno nur per Gutschrift, PDF-
 | Datum | Stand | Änderung |
 | --- | --- | --- |
 | 30.11.2026 | m1 | Erste Fassung: Systemübersicht, Benutzer und Rechte, Änderungsprotokoll, Installation, Datensicherung, Kontrollen |
+| 30.11.2026 | m2 | Reservierung, Nummernkreise, Steuersätze, Preisermittlung, Überbuchungsschutz; Update stoppt den Dienst vorher |

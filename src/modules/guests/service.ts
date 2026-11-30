@@ -105,6 +105,7 @@ export interface GuestHit {
   country: string;
   email: string;
   phone: string;
+  companyId: string | null;
   companyName: string | null;
   blocked: boolean;
 }
@@ -133,6 +134,7 @@ export function searchGuests(ctx: ServiceContext, query: string, limit = 10): Gu
       country: g.country,
       email: g.email,
       phone: g.phone,
+      companyId: g.companyId,
       companyName: companyName ?? null,
       blocked: g.blocked,
     }));

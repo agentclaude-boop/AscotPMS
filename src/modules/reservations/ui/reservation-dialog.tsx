@@ -106,13 +106,14 @@ export function ReservationDialog({ open, initial, options, onClose, onCreated }
   useEffect(() => {
     if (!previewable) return;
     let cancelled = false;
-    void previewPricesAction({ categoryId, companyId: companyId || null, pricelistId: pricelistId || null, arrival, departure, roomId }).then((p) => {
+    // Ohne gewählte Firma gilt die Firma des Gastes (wie beim Speichern).
+    void previewPricesAction({ categoryId, companyId: companyId || guest?.companyId || null, pricelistId: pricelistId || null, arrival, departure, roomId }).then((p) => {
       if (!cancelled) setPreview(p);
     });
     return () => {
       cancelled = true;
     };
-  }, [categoryId, companyId, pricelistId, arrival, departure, roomId, previewable]);
+  }, [categoryId, companyId, guest, pricelistId, arrival, departure, roomId, previewable]);
   const shownPreview = previewable ? preview : null;
 
   const effectivePrices = useMemo(

@@ -1,6 +1,6 @@
 # AscotPMS – Spezifikation
 
-Stand: 30.11.2026 (Abschnitte 4, 5, 6.12 und 6.16 mit M1 ergänzt). Diese Datei ist die fachliche Wahrheit für das Projekt. Wenn Code und SPEC sich widersprechen, gilt die SPEC; wenn die SPEC eine Frage nicht beantwortet, entscheidet Claude Code nach bestem Wissen und trägt die Entscheidung in `docs/DECISIONS.md` ein. Geänderte Entscheidungen werden hier nachgezogen.
+Stand: 30.11.2026 (Abschnitte 4, 5, 6.12 und 6.16 mit M1 ergänzt; 5, 6.2 und 6.3 mit M2). Diese Datei ist die fachliche Wahrheit für das Projekt. Wenn Code und SPEC sich widersprechen, gilt die SPEC; wenn die SPEC eine Frage nicht beantwortet, entscheidet Claude Code nach bestem Wissen und trägt die Entscheidung in `docs/DECISIONS.md` ein. Geänderte Entscheidungen werden hier nachgezogen.
 
 ---
 
@@ -105,25 +105,26 @@ Alle Tabellen haben `id` (ULID), `created_at`, `updated_at`, `created_by`, `upda
 | Entität | Kernfelder und Regeln |
 | --- | --- |
 | Room | number (Text, z. B. „141“), floor, beds, extra_bed_possible, features (JSON), sort_order, active |
-| RoomCategory | code (EZ, DZ, …), name, default_occupancy, sort_order |
-| RoomBlock | room_id, from, to, reason (Text), type (OOO = nicht verkaufbar / OOS = eingeschränkt); blockierte Nächte zählen nicht als verfügbar |
-| Article | code, name, article_category (Logis, Frühstück, F&B, Parken, Sonstiges, Diverses), price_cents, tax_rate_id, tax_split (optional: Anteil zweiter Steuersatz, z. B. Frühstück 15 % zu 19 %), invoice_text (erscheint nur bei diesem Artikel auf der Rechnung), posting_rule (manual, per_night, per_person_per_night), active |
-| TaxRate | code (7, 19, 0), percent, valid_from, valid_to; Steuersätze nie hartkodiert |
-| PriceList | name, kind (standard, company, event), company_id (optional), valid_from, valid_to, priority, cancellation_terms (Text), noshow_fee_rule (keine / eine Nacht / Prozent) |
-| PriceListPeriod | pricelist_id, from, to, weekdays (Maske), category_id, price_cents (je Nacht, inkl. USt), min_stay (optional) |
+| RoomCategory | code (EZ, DZ, DZE, SUITE, …), name, default_occupancy, sort_order, active (nur deaktivieren, nie löschen) |
+| RoomBlock | room_id, from, to (erste und letzte gesperrte Nacht, einschließlich), reason (Text), type (OOO = nicht verkaufbar / OOS = eingeschränkt), released_at; OOO-Nächte stehen in RoomNight und zählen nicht als verfügbar; eine OOO-Sperre auf belegtem Zimmer wird abgelehnt |
+| RoomNight | room_id (leer = nicht zugeteilter Aufenthalt), date, stay_id oder block_id; eindeutig je Zimmer und Nacht (Überbuchungsschutz, D-058); Anzahl je Nacht ≤ aktive Zimmer |
+| Article | code, name, category (lodging, breakfast, fnb, parking, other, misc), price_cents (leer = Preis fehlt), tax_code (D-063), split_tax_code und split_bp (z. B. Frühstück 1500 = 15 % zu 19 %), invoice_text (erscheint nur bei diesem Artikel auf der Rechnung), posting_rule (manual, per_night, per_person_per_night), free_price (Diverses: Preis und Text beim Buchen), active, sort_order |
+| TaxRate | code (reduced, standard, zero), percent_bp (700 = 7 %), valid_from, valid_to, label; ein neuer Satz beendet den alten am Vortag; Steuersätze nie hartkodiert |
+| PriceList | name, kind (standard, company, event), company_id (nur Firmenliste, D-071), valid_from, valid_to (einschließlich, leer = offen), priority, cancellation_terms (Text), free_cancel_days, late_cancel_rule und late_cancel_bp, noshow_rule und noshow_bp (none, first_night, percent; D-062), active |
+| PriceListPeriod | pricelist_id, from, to (einschließlich), weekdays (Maske Mo = 1 … So = 64), category_id, price_cents (je Nacht, inkl. USt), min_stay (optional); keine Überschneidung gleicher Kategorie und Wochentage in einer Liste; die Massenänderung teilt bestehende Perioden |
 | Guest | salutation, first_name, last_name, company_id (optional), street, zip, city, country (ISO-2, Pflicht für Statistik = Wohnsitzland), nationality (ISO-2, steuert Meldeschein), birth_date, email, phone, language (de/en), notes, preferences (Text), blocked (bool + Grund), legacy_id |
-| Company | name, street, zip, city, country, vat_id (USt-IdNr.), customer_number, billing_email, cost_center, pricelist_id, payment_terms (Standard „sofort nach Erhalt“), notes, legacy_id |
+| Company | name, street, zip, city, country, vat_id (USt-IdNr.), customer_number, billing_email, cost_center, payment_terms (Standard „Zahlbar sofort nach Erhalt der Rechnung.“), notes, search_text, legacy_id; die Firmenpreisliste steht an der Preisliste (D-071) |
 | CardData | reservation_id oder guest_id, holder, pan_encrypted, last4, expiry_month, expiry_year, brand, note (z. B. „Booking.com virtuelle Karte, gültig ab …“), created_by; Verschlüsselung AES-256-GCM, Schlüssel aus Konfiguration; nie CVV; Vollanzeige protokolliert |
-| Reservation | number (fortlaufend), status (inquiry, option, confirmed, checked_in, checked_out, cancelled, no_show), guest_id (Hauptgast), company_id (optional), source (direct, phone, email, booking_com, hrs, walk_in, offer, other), external_ref (Portal-Buchungsnummer), option_expires_at, arrival, departure, adults, children, notes, special_requests, deposit_cents, pricelist_id, cancellation_terms_snapshot, created_from_offer_id, legacy_id |
+| Reservation | number (fortlaufend ab 1, ein Zähler für alle; angezeigt mit Kennbuchstaben der Art: E-17 Einzel-, S-17 Sammelreservierung, G-17 Gruppe, D-070), kind (single, multi, group), status (inquiry, option, confirmed, checked_in, checked_out, cancelled, no_show), guest_id (Hauptgast), company_id (optional), source (direct, phone, email, booking_com, hrs, walk_in, offer, other), external_ref (Portal-Buchungsnummer), option_expires (letzter Tag der Option), arrival, departure, adults, children, notes, special_requests, deposit_cents, deposit_due, pricelist_id (leer = automatisch, D-060), cancellation_snapshot (Text und Regeln), cancel_reason, cancelled_at, cancellation_fee_cents, noshow_fee_cents, created_from_offer_id, legacy_id |
 | Stay | reservation_id, room_id (nullable bis Zuteilung), category_id (gewählte Kategorie), arrival, departure, adults, children, guest_ids (Mitreisende), status (wie Reservation, je Zimmer), breakfast_count (Personen je Nacht), folio_id (Hauptkonto) |
-| StayNightPrice | stay_id, date, price_cents, source (pricelist, manual, import), note; eine Zeile je Nacht |
+| StayNightPrice | stay_id, date, price_cents (leer = kein Preis, Warnung), source (pricelist, manual, import), pricelist_id, note; eine Zeile je Nacht |
 | GroupBlock | reservation_id, category_id, date, quantity, picked_up; Kontingent je Nacht |
 | Offer | number, status (draft, sent, accepted, declined, expired), guest_id/company_id, arrival, departure, category_id, rooms, price_cents je Nacht, articles (JSON), text_blocks (JSON), valid_until, sent_at, pdf_document_id, reservation_id (nach Annahme) |
 | Folio | stay_id oder reservation_id (Master), name (z. B. „Firma“, „Gast“), debtor_type (guest, company), debtor_id, status (open, closed), split_rule (optional: Artikelkategorien, die automatisch hierher gebucht werden) |
 | FolioLine | folio_id, date (Hoteldatum), article_id, description (Artikelname + Rechnungstext), quantity, unit_price_cents, tax_rate_id, tax_split, amount_cents, posted_by, source (manual, night_audit, transfer, import), transferred_from_line_id, void (bool, mit Gegenbuchung statt Löschen) |
 | Payment | folio_id, date, method (bar, ec, visa, mastercard, amex, transfer, voucher, deposit), amount_cents, reference (Terminal-Belegnummer: in Version 1 von Hand, in Phase 2 aus der ZVT-Antwort), provider (manual, zvt), cash_session_id (bei bar), tse_transaction_id |
 | Invoice | number (aus NumberRange), type (invoice, credit_note), status (draft, finalized, cancelled, paid), folio_ids (JSON), recipient_snapshot (Name, Anschrift, USt-IdNr.), issue_date, service_from, service_to, lines_snapshot (JSON), totals_by_tax (JSON), total_gross_cents, paid_cents, due_date, payment_terms_text, cancels_invoice_id (bei Gutschrift), cancelled_by_invoice_id, pdf_document_id, zugferd_embedded (bool), tse_transaction_id, finalized_at, finalized_by, legacy_number. Nach `finalized` sind alle Felder außer status/paid_cents/cancelled_by_invoice_id unveränderbar (Trigger) |
-| NumberRange | key (invoice, reservation, offer, guest), prefix, format, next_number, year_reset (bool); Rechnungsnummer: Format und Startwert aus VelCOM übernehmen |
+| NumberRange | key (reservation; ab M5 invoice, ab M6 offer), format mit Platzhaltern ({type}, {n}, {n:5}, {YYYY}, {YY}), next_number (kann nicht verkleinert werden), year_reset, last_year; Vergabe in der Transaktion des Vorgangs (lückenlos); Rechnungsnummer: Format und Startwert aus VelCOM übernehmen |
 | Document | kind (invoice, credit_note, offer, confirmation, cancellation, group_confirmation, registration_form, terms, list, report), related_type/related_id, file_path (PDF im Archivordner), sha256, template_version, created_at; Dateien im Archiv werden nie überschrieben |
 | DocumentTemplate | kind, language (de/en), name, html (mit Platzhaltern), css, version, active; Vorlagen sind im Programm editierbar, jede Änderung erzeugt eine neue Version |
 | TextBlock | key, language, text; Bausteine für Angebote und Mails |
@@ -167,7 +168,7 @@ Jedes Modul beschreibt Zweck, Anwendungsfälle, Regeln, Oberflächen, Drucke/Ber
 ### 6.2 Preislisten (`pricelists`)
 - Preislisten mit Gültigkeitszeitraum und Priorität; Perioden je Kategorie mit Preis je Nacht und Wochentagsmaske (z. B. Mo–Do anders als Fr–So); Messe- oder Ereigniswochen als eigene Preisliste mit höherer Priorität.
 - Firmenpreislisten: einer Firma zugeordnet; wird automatisch gezogen, wenn die Reservierung eine Firma hat.
-- Preisauflösung je Nacht: höchste Priorität gewinnt → Periode passt zu Datum, Wochentag, Kategorie → Preis. Kein Treffer: Warnung, Preis manuell.
+- Preisauflösung je Nacht: höchste Priorität gewinnt → Periode passt zu Datum, Wochentag, Kategorie (und Mindestaufenthalt) → Preis. Kein Treffer: Warnung, Preis manuell. Die Reservierung hat „automatisch“ (alle passenden Listen) oder eine fest gewählte Liste (D-060). Von Hand gesetzte Preise bleiben beim Verschieben erhalten (D-061).
 - Stornobedingungen und No-Show-Regel hängen an der Preisliste und werden in die Reservierung kopiert (Snapshot).
 - Oberfläche: Kalenderansicht der Preise je Kategorie (Monat), Massenänderung für Zeitraum, Kopieren einer Preisliste.
 - Bericht: Preislisten-Übersicht (PDF).
@@ -176,7 +177,8 @@ Jedes Modul beschreibt Zweck, Anwendungsfälle, Regeln, Oberflächen, Drucke/Ber
 - Zimmerplan: Zeitstrahl Zimmer (Zeilen) × Tage (Spalten); Zoom 1 Woche bis 3 Monate; heute markiert; Farben nach Status; Hover zeigt Gast, Kategorie, Preis, Notiz; Drag & Drop verschiebt (Zimmer/Datum), Ziehen am Rand verlängert/verkürzt; jede Aktion prüft Verfügbarkeit in einer Transaktion und schreibt Audit.
 - Schnellanlage: Klick auf freie Zelle → Dialog mit Gastsuche (Dubletten), Kategorie, Preisliste (vorbelegt), Personen, Frühstück ja/nein + Anzahl, Quelle, Notiz; Preis je Nacht wird angezeigt und ist änderbar.
 - Status-Übergänge: inquiry → option (mit Ablaufdatum, Standard 7 Tage) → confirmed → checked_in → checked_out; jederzeit cancelled (mit Grund, Stornogebühr nach Bedingungen vorgeschlagen); confirmed → no_show (nach Anreisetag, Gebühr nach Regel). Abgelaufene Optionen erscheinen im Cockpit als Aufgabe, werden nicht automatisch storniert.
-- Überbuchungsschutz: Ein Zimmer kann je Nacht nur einen Aufenthalt haben (Unique-Constraint auf Zimmer × Nacht in einer Belegungstabelle, gefüllt in derselben Transaktion). Kategoriespiegel zeigt freie Zimmer je Kategorie und Tag (40 minus Blocks minus Belegung).
+- Überbuchungsschutz: Ein Zimmer kann je Nacht nur einen Aufenthalt haben (Unique-Constraint auf Zimmer × Nacht in einer Belegungstabelle, gefüllt in derselben Transaktion). Nicht zugeteilte Aufenthalte zählen gegen die Hauskapazität (D-058). Kategoriespiegel zeigt freie Zimmer je Tag (aktive Zimmer minus Sperren minus Belegung) und gebuchte je Kategorie (D-059).
+- Reservierungsnummer: fortlaufend ab 1 mit Kennbuchstabe der Art (E Einzel-, S Sammelreservierung, G Gruppe); die Zahl bleibt, der Buchstabe folgt der Art (D-070). Suche findet die Zahl mit und ohne Buchstabe.
 - Gruppen: Reservierung mit Kontingent je Kategorie und Nacht; Rooming-Liste (Gäste je Zimmer, Import aus CSV/XLSX); Abruf reduziert das Kontingent; Master-Konto für Sammelrechnung; Gruppenbestätigung als Dokument.
 - Warteliste: Anfrage ohne Zimmer; Hinweis im Cockpit, wenn ein passendes Zimmer frei wird (Storno).
 - Anzahlung: Betrag und Fälligkeit an der Reservierung; Zahlung wird als Payment „deposit“ auf dem Konto gebucht und bei der Rechnung verrechnet.

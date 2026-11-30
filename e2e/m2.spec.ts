@@ -111,6 +111,26 @@ test('Messewoche schlägt Standard nur in ihren Nächten', async ({ page }) => {
   await expect(page.getByTestId('plan-message')).toContainText('angelegt');
 });
 
+test('Firmenpreis greift über die Firma des Gastes, schon in der Vorschau', async ({ page }) => {
+  await login(page, 'rezeption');
+  const day = await hotelDate(page);
+  await page.goto('/plan');
+  await page.getByTestId('plan-new').click();
+  const dialog = page.getByTestId('reservation-dialog');
+  await dialog.getByLabel('Gast suchen: Name, E-Mail, Ort oder Telefon').fill('Schmitz');
+  await dialog.getByTestId('guest-hits').getByRole('button').first().click();
+  await dialog.getByLabel('Anreise').fill(addDays(day, 30));
+  await dialog.getByLabel('Abreise').fill(addDays(day, 32));
+  await dialog.getByLabel('Kategorie').selectOption({ label: 'EZ · Einzelzimmer' });
+  const rows = dialog.getByTestId('price-preview').locator('tr');
+  await expect(rows).toHaveCount(2);
+  for (const i of [0, 1]) {
+    await expect(rows.nth(i)).toContainText('Muster GmbH (Beispiel-Firmenpreis)');
+    await expect(rows.nth(i).locator('input')).toHaveValue('79,00');
+  }
+  await dialog.getByRole('button', { name: 'Abbrechen' }).click();
+});
+
 test('Verschieben per Maus auf anderes Zimmer und anderen Tag, mit Eintrag im Journal', async ({ page }) => {
   await login(page, 'rezeption');
   await page.goto('/plan');
