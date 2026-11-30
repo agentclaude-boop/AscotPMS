@@ -1,5 +1,6 @@
 import type { Db } from '@/lib/db/client';
 import { runService, systemActor } from '@/lib/service/context';
+import { seedArticles } from '@/modules/articles';
 import { seedCategories, seedRooms } from '@/modules/rooms';
 import { seedHotelDate, seedNumberRanges, seedSettings, seedTaxRates } from '@/modules/settings';
 import { createInitialAdmin, seedRoles, seedTestUsers } from '@/modules/users';
@@ -12,6 +13,7 @@ export interface SeedSummary {
   hotelDate: boolean;
   taxRates: number;
   numberRanges: number;
+  articles: number;
 }
 
 /** Grunddaten, die jede Installation braucht. Mehrfach ausführbar ohne Dubletten. */
@@ -24,6 +26,7 @@ export function seedBase(db: Db, now?: () => Date): SeedSummary {
     hotelDate: seedHotelDate(ctx),
     taxRates: seedTaxRates(ctx),
     numberRanges: seedNumberRanges(ctx),
+    articles: seedArticles(ctx),
   }));
 }
 

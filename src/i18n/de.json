@@ -45,7 +45,12 @@
     "roomOccupied": "Zimmer {room} ist schon belegt in den Nächten {dates}.",
     "blockRange": "Das Ende darf nicht vor dem Beginn liegen.",
     "blockConflict": "Zimmer {room} ist in den Nächten {dates} belegt; die Sperre ist so nicht möglich.",
-    "blockReleased": "Diese Sperre ist bereits aufgehoben."
+    "blockReleased": "Diese Sperre ist bereits aufgehoben.",
+    "articleCode": "1 bis 16 Großbuchstaben, Ziffern, - oder _",
+    "articleCodeTaken": "Dieser Artikel-Code ist schon vergeben.",
+    "amount": "Betrag in Euro, z. B. 12,50",
+    "splitPercent": "Anteil zwischen 0 und 100 %",
+    "splitSameTax": "Der zweite Steuersatz muss sich vom ersten unterscheiden."
   },
   "app": {
     "name": "AscotPMS",
