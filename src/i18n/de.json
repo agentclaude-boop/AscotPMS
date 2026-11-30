@@ -59,7 +59,20 @@
     "weekdays": "Mindestens ein Wochentag",
     "minStay": "1 bis 60 Nächte oder leer",
     "periodOverlap": "Für diese Kategorie gibt es in dem Zeitraum an diesen Wochentagen schon einen Preis. Bitte die Massenänderung nutzen oder die bestehende Periode ändern.",
-    "categoriesRequired": "Mindestens eine Kategorie wählen"
+    "categoriesRequired": "Mindestens eine Kategorie wählen",
+    "departure": "Die Abreise muss nach der Anreise liegen (höchstens 365 Nächte).",
+    "adults": "1 bis 10 Erwachsene",
+    "children": "0 bis 10 Kinder",
+    "breakfastCount": "Frühstück für höchstens alle Personen des Zimmers",
+    "arrivalInPast": "Die Anreise darf nicht vor dem Hoteldatum liegen.",
+    "guestRequired": "Bitte einen Gast wählen oder neu anlegen.",
+    "optionInPast": "Die Option darf nicht vor dem Hoteldatum ablaufen.",
+    "reservationNotEditable": "Diese Reservierung kann in ihrem Status nicht mehr geändert werden.",
+    "lastStay": "Das ist das letzte Zimmer der Reservierung. Bitte die ganze Reservierung stornieren.",
+    "priceDate": "Diese Nacht gehört nicht zum Aufenthalt.",
+    "statusTransition": "Dieser Statuswechsel ist nicht möglich.",
+    "cancelReason": "Bitte einen Stornogrund angeben.",
+    "noShowTooEarly": "No-Show ist erst ab dem Anreisetag ({day}) möglich."
   },
   "app": {
     "name": "AscotPMS",

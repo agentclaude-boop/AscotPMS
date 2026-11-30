@@ -25,4 +25,4 @@ export {
 } from './service';
 export { PRICELISTS_PERMISSIONS } from './permissions';
 export { PRICELISTS_EVENTS } from './events';
-export { PRICELIST_KINDS, FEE_RULES, type PricelistRow, type PricelistPeriodRow, type FeeRule } from './schema';
+export { pricelists, PRICELIST_KINDS, FEE_RULES, type PricelistRow, type PricelistPeriodRow, type FeeRule } from './schema';

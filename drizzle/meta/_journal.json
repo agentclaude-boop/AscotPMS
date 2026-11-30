@@ -50,6 +50,13 @@
       "when": 1796001139774,
       "tag": "0006_m2_pricelists",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1796001468018,
+      "tag": "0007_m2_reservations",
+      "breakpoints": true
     }
   ]
 }

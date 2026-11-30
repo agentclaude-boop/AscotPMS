@@ -14,6 +14,9 @@ export interface EventMap {
   'article.changed': { articleId: string };
   'guest.changed': { guestId: string };
   'pricelist.changed': { pricelistId: string };
+  'reservation.created': { reservationId: string };
+  'reservation.changed': { reservationId: string; action: string };
+  'reservation.cancelled': { reservationId: string };
 }
 
 export type EventName = keyof EventMap;

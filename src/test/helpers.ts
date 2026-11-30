@@ -6,13 +6,21 @@ import { seedBase, seedTestUserAccounts } from '@/server/seed';
 import { authenticate, login, type LoginResult } from '@/modules/users';
 import type { UserActor } from '@/lib/service/context';
 
+/** Festes Hoteldatum der Tests, damit sie nicht vom echten Datum abhängen. */
+export const TEST_HOTEL_DATE = '2026-11-30';
+
 /** Frische Datenbank im Speicher mit allen Migrationen und Grunddaten. */
-export function createTestDb(options: { testUsers?: boolean } = {}): Db {
+export function createTestDb(options: { testUsers?: boolean; hotelDate?: string } = {}): Db {
   const db = openMemoryDatabase();
   runMigrations(db);
   seedBase(db);
   if (options.testUsers ?? true) seedTestUserAccounts(db);
+  setHotelDate(db, options.hotelDate ?? TEST_HOTEL_DATE);
   return db;
+}
+
+export function setHotelDate(db: Db, day: string): void {
+  db.$client.prepare('UPDATE hotel_date SET business_date = ?').run(day);
 }
 
 /** Stellbare Uhr für Tests. */
