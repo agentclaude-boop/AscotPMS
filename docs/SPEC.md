@@ -1,6 +1,6 @@
 # AscotPMS – Spezifikation
 
-Stand: 30.11.2026. Diese Datei ist die fachliche Wahrheit für das Projekt. Wenn Code und SPEC sich widersprechen, gilt die SPEC; wenn die SPEC eine Frage nicht beantwortet, entscheidet Claude Code nach bestem Wissen und trägt die Entscheidung in `docs/DECISIONS.md` ein. Geänderte Entscheidungen werden hier nachgezogen.
+Stand: 30.11.2026 (Abschnitte 4, 5, 6.12 und 6.16 mit M1 ergänzt). Diese Datei ist die fachliche Wahrheit für das Projekt. Wenn Code und SPEC sich widersprechen, gilt die SPEC; wenn die SPEC eine Frage nicht beantwortet, entscheidet Claude Code nach bestem Wissen und trägt die Entscheidung in `docs/DECISIONS.md` ein. Geänderte Entscheidungen werden hier nachgezogen.
 
 ---
 
@@ -68,7 +68,7 @@ Stand: 30.11.2026. Diese Datei ist die fachliche Wahrheit für das Projekt. Wenn
 
 ## 4. Rollen und Rechte
 
-Rechte sind Codes; Rollen bündeln Rechte. Die Zuordnung ist in den Einstellungen änderbar (nur Admin). Prüfung immer serverseitig.
+Rechte sind Codes; Rollen bündeln Rechte. Die Zuordnung ist in den Einstellungen änderbar (nur Admin). Prüfung immer serverseitig. Zellen ohne reines Ja/Nein sind eigene Codes (D-031): `billing.discount.unlimited` (Rabatt über 10 %), `cash.read`, `payroll.read`, `exports.day_close`, `settings.number_ranges`; die Codes stehen in `src/lib/permissions/codes.ts`, die Standardrollen in `src/lib/permissions/roles.ts`.
 
 | Recht (Code) | Admin | Manager | Rezeption | HK-Leitung | Buchhaltung |
 | --- | --- | --- | --- | --- | --- |
@@ -141,11 +141,14 @@ Alle Tabellen haben `id` (ULID), `created_at`, `updated_at`, `created_by`, `upda
 | ImportBatch | kind (booking_pdf, hrs_pdf, booking_list, hrs_list), file_name, uploaded_by, status, parsed (JSON), result (JSON) |
 | ImportMatch | batch_id, external_ref, reservation_id (optional), diff (JSON), action (create, cancel, update, ignore), resolved_by |
 | LegacyImportLog | run_at, source_file, entity, imported, skipped, errors (JSON), report_document_id |
-| User | login, password_hash (Argon2id), display_name, role_id, active, last_login_at |
-| Role | name, permissions (JSON-Liste der Codes) |
+| User | login (eindeutig, klein geschrieben), password_hash (Argon2id), display_name, role_id, active, last_login_at, must_change_password (Startpasswort oder Reset: bis zum Wechsel keine Rechte, D-037); nie löschen, nur deaktivieren; der letzte aktive Benutzer mit `users.admin` ist geschützt |
+| Role | key (admin, manager, reception, housekeeping_lead, accounting; leer bei eigenen Rollen), name, permissions (JSON-Liste der Codes), is_system; die Rolle Admin behält immer `users.admin` |
+| Session | token_hash (SHA-256 des Cookie-Werts), user_id, last_seen_at, ip, user_agent, revoked_at; kein Ablauf, endet durch Abmelden, Deaktivieren oder Passwort-Reset (D-029) |
+| LoginThrottle | key (Login), failed_count, last_failed_at, locked_until; 5 Fehlversuche innerhalb von 15 Minuten → 1 Minute Sperre |
+| BackupRun | started_at, finished_at, kind (schedule, manual, pre_migration), status (ok, failed), target (primary, secondary), file_path, size_bytes, sha256, error |
 | AuditLog | at, user_id, entity_type, entity_id, action, before (JSON), after (JSON), ip; nur INSERT erlaubt |
-| Setting | key, value (JSON), updated_by; Firmendaten, Steuersätze, Nummernkreise, E-Mail-Server, TSE, Backup-Ziele, Tablet-Token, Housekeeping-Regeln |
-| HotelDate | Einzelzeile: current_date, last_closed_at, last_closed_by |
+| Setting | key, value (JSON), updated_by; Firmendaten (`company.profile`), Steuersätze, Nummernkreise, E-Mail-Server, TSE, Backup-Ziele (`backup.config`: Uhrzeit, Aufbewahrung, zweites Ziel), Tablet-Token, Housekeeping-Regeln |
+| HotelDate | Einzelzeile (CHECK auf die feste id): business_date (Spalte heißt nicht current_date, weil das in SQLite und PostgreSQL ein Schlüsselwort ist), last_closed_at, last_closed_by |
 
 ---
 
@@ -271,7 +274,9 @@ Alle Berichte: Zeitraum wählbar, Bildschirm, PDF mit Druckvorschau, Excel. Kenn
 - Tagesabschluss-Bericht (siehe 6.6) ist auch nachträglich je Datum abrufbar.
 
 ### 6.12 Benutzer, Rollen, Audit (`users`)
-- Anmeldung mit Login und Passwort; Sitzung bleibt bis zum Abmelden; kein automatischer Timeout; Abmelden-Knopf prominent (Schichtwechsel).
+- Anmeldung mit Login und Passwort; Sitzung bleibt bis zum Abmelden, auch über einen Neustart des Browsers; kein automatischer Timeout; Abmelden-Knopf prominent (Schichtwechsel).
+- Neue Benutzer und Passwort-Reset: Der Admin vergibt ein Startpasswort, das bei der ersten Anmeldung geändert werden muss; ein Reset meldet alle Sitzungen des Benutzers ab. Passwörter mindestens 8 Zeichen.
+- Die Installation legt den Benutzer `admin` mit Einmal-Passwort an (einmal in der Konsole angezeigt).
 - Benutzerverwaltung (Admin): anlegen, Rolle, Passwort zurücksetzen, deaktivieren (nie löschen, Audit-Bezug).
 - Rollen: Standardrollen laut Abschnitt 4; Rechte je Rolle änderbar (Admin).
 - Audit-Log: Ansicht mit Filter (Zeitraum, Benutzer, Entität, Aktion), Vorher/Nachher-Ansicht; Export.
@@ -299,7 +304,8 @@ Ziel: Beim Kassieren schickt das Programm den Betrag an das Kartenterminal, der 
 ### 6.16 Backup & Betrieb
 - Täglich um 03:00 (konfigurierbar) und vor jeder Migration: konsistente SQLite-Kopie (`VACUUM INTO`), Dokumentarchiv-Ordner synchronisieren, Einstellungen-Export; Ziel 1: Backup-Ordner auf dem PC, 30 Tage Rotation; Ziel 2 optional (USB-Pfad oder Cloud-Ordner). Verschlüsselungsschlüssel für Kartendaten liegt nicht im Backup.
 - Wiederherstellung über die Oberfläche (Admin): Backup wählen, Prüfsumme prüfen, Dienst neu starten; einmal pro Monat als Übung (Cockpit-Erinnerung).
-- Dienst: Windows-Dienst mit Autostart; Logdateien mit Rotation; Gesundheitsseite `/health` (DB, Speicherplatz, letzte Sicherung, TSE-Status, E-Mail-Warteschlange).
+- Dienst: Windows-Dienst mit Autostart; Logdateien mit Rotation; Gesundheitsseite `/health` (DB, Speicherplatz, letzte Sicherung, TSE-Status, E-Mail-Warteschlange); `/api/health` ohne Anmeldung nur mit Zustand (keine Pfade, keine Daten).
+- Datenordner `C:\ProgramData\AscotPMS\` mit `db`, `archive`, `backups`, `logs` und `config.json` (Port, Adresse; ab M3 Kartendaten-Schlüssel), D-033. Eine Sicherung ist ein Ordner `backups/JJJJ-MM-TT_hhmmss/` mit Datenbank, `settings.json` und `manifest.json` (Prüfsumme); das Archiv wird nach `backups/archive/` abgeglichen. Ist die Sicherung fällig, während der PC aus war, wird sie beim nächsten Start nachgeholt.
 - Update: Installer-Skript (Build, Migrationen, Dienst-Neustart) mit vorherigem Backup.
 
 ---
