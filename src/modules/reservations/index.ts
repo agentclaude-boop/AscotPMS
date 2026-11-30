@@ -37,6 +37,8 @@ export {
   inhouseCount,
   categoryMirror,
   bookingJournal,
+  reservationHistory,
+  type HistoryEntry,
   type ReservationView,
   type StayView,
   type ReservationListItem,

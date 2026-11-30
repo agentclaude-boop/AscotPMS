@@ -15,6 +15,7 @@ export {
   listAuditEntries,
   auditFilterOptions,
   normalizeLogin,
+  userDisplayNames,
   LOGIN_MAX_FAILURES,
   LOGIN_LOCK_MS,
   type LoginResult,

@@ -549,3 +549,14 @@ export function auditFilterOptions(ctx: ServiceContext): AuditFilterOptions {
     actions: distinctAuditValues(ctx.tx, 'action'),
   };
 }
+
+/** Anzeigenamen aller Benutzer (für Verlaufsanzeigen anderer Module; enthält nur Namen). */
+export function userDisplayNames(tx: Tx): Map<string, string> {
+  return new Map(
+    tx
+      .select({ id: users.id, name: users.displayName })
+      .from(users)
+      .all()
+      .map((u) => [u.id, u.name]),
+  );
+}

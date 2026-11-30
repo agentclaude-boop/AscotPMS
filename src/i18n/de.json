@@ -123,7 +123,7 @@
     "hotelDate": "Hoteldatum",
     "logout": "Abmelden",
     "search": "Reservierung suchen",
-    "searchPlaceholder": "Suche: Name, Nummer, Portal-Nr. ( / )"
+    "searchPlaceholder": "Reservierung suchen  ( / )"
   },
   "login": {
     "subtitle": "Bitte melden Sie sich an.",
@@ -158,7 +158,10 @@
       "open": "offen",
       "backupOverdue": "Seit mehr als 26 Stunden keine erfolgreiche Sicherung.",
       "backupFailed": "Die letzte Sicherung ist fehlgeschlagen.",
-      "companyIncomplete": "Firmendaten unvollständig: {count} Angaben fehlen noch für Rechnungen und Briefkopf."
+      "companyIncomplete": "Firmendaten unvollständig: {count} Angaben fehlen noch für Rechnungen und Briefkopf.",
+      "optionExpired": "Option {code} ist am {day} abgelaufen; bestätigen, verlängern oder stornieren.",
+      "noPricelist": "Keine aktive Preisliste: Preise werden bei jeder Reservierung von Hand eingetragen.",
+      "articlesWithoutPrice": "Artikel ohne Preis: {names}"
     },
     "system": {
       "title": "System",
@@ -171,7 +174,18 @@
       "title": "Haus",
       "rooms": "Zimmer aktiv",
       "categories": "Kategorien",
-      "later": "Anreisen, Abreisen und freie Zimmer je Kategorie erscheinen hier ab Meilenstein M2."
+      "later": "Anreisen, Abreisen und freie Zimmer stehen oben."
+    },
+    "today": {
+      "arrivals": "Anreisen heute",
+      "departures": "Abreisen heute",
+      "inhouse": "Im Haus",
+      "inhouseHint": "Check-in folgt mit M4",
+      "free": "Frei heute Nacht",
+      "arrivalsList": "Anreisen",
+      "departuresList": "Abreisen",
+      "noArrivals": "Keine Anreisen.",
+      "noDepartures": "Keine Abreisen."
     }
   },
   "account": {
@@ -682,6 +696,206 @@
       "minStay": "Mindestnächte",
       "from": "von",
       "to": "bis"
+    }
+  },
+  "availability": {
+    "title": "Kategoriespiegel",
+    "description": "Freie Zimmer je Nacht. Jedes Zimmer ist in jeder Kategorie belegbar, deshalb gilt „frei“ für alle Kategorien.",
+    "from": "Ab",
+    "days": "Zeitraum",
+    "days14": "14 Tage",
+    "days31": "31 Tage",
+    "row": "Nacht",
+    "free": "Frei",
+    "occupied": "Belegt",
+    "blocked": "Gesperrt (OOO)",
+    "booked": "Gebucht {category}",
+    "unassigned": "davon nicht zugeteilt",
+    "inquiries": "Anfragen (belegen nicht)",
+    "hint": "Optionen zählen als belegt. Anfragen und Wartelisten belegen keine Zimmer."
+  },
+  "guests": {
+    "fields": {
+      "salutation": "Anrede",
+      "firstName": "Vorname",
+      "lastName": "Nachname",
+      "email": "E-Mail",
+      "phone": "Telefon",
+      "country": "Wohnsitzland",
+      "nationality": "Staatsangeh.",
+      "language": "Sprache"
+    },
+    "salutations": {
+      "Frau": "Frau",
+      "Herr": "Herr",
+      "divers": "divers"
+    },
+    "languages": {
+      "de": "Deutsch",
+      "en": "Englisch"
+    }
+  },
+  "journal": {
+    "title": "Buchungsjournal",
+    "description": "Alle Änderungen an Reservierungen in zeitlicher Folge, aus dem Änderungsprotokoll.",
+    "printHint": "Drucken: Strg+P (Vorschau)",
+    "changes": "Geänderte Felder",
+    "new": "neu angelegt",
+    "toAudit": "Einzelheiten mit Vorher/Nachher im Änderungsprotokoll"
+  },
+  "reservationStatus": {
+    "inquiry": "Anfrage",
+    "option": "Option",
+    "confirmed": "bestätigt",
+    "checked_in": "eingecheckt",
+    "checked_out": "abgereist",
+    "cancelled": "storniert",
+    "no_show": "No-Show"
+  },
+  "reservationSource": {
+    "direct": "direkt",
+    "phone": "Telefon",
+    "email": "E-Mail",
+    "booking_com": "Booking.com",
+    "hrs": "HRS",
+    "walk_in": "Walk-in",
+    "offer": "Angebot",
+    "other": "sonstige"
+  },
+  "reservations": {
+    "title": "Reservierungen",
+    "description": "Suche nach Name, Nummer (mit oder ohne Buchstabe) oder Portal-Nummer.",
+    "new": "Neue Reservierung (N)",
+    "empty": "Keine Reservierungen gefunden.",
+    "searchHint": "z. B. Müller, E-17 oder 17",
+    "created": "Reservierung {code} angelegt.",
+    "moved": "Reservierung {code} geändert.",
+    "confirmed": "Reservierung bestätigt.",
+    "optionSet": "Option gesetzt.",
+    "cancelled": "Reservierung storniert. Die Zimmer sind wieder frei.",
+    "noShowDone": "Als No-Show markiert. Die Zimmer sind wieder frei.",
+    "pricesSaved": "Preise gespeichert.",
+    "recalculated": "Preise neu aus der Preisliste berechnet.",
+    "stayAdded": "Zimmer hinzugefügt.",
+    "stayCancelled": "Zimmer storniert.",
+    "noChanges": "Keine Änderungen.",
+    "unassigned": "nicht zugeteilt",
+    "unassignedCount": "{count} nicht zugeteilt",
+    "automatic": "automatisch",
+    "manual": "von Hand",
+    "noPrice": "kein Preis",
+    "fields": {
+      "number": "Nummer",
+      "guest": "Gast",
+      "arrival": "Anreise",
+      "departure": "Abreise",
+      "nights": "Nächte",
+      "rooms": "Zimmer",
+      "room": "Zimmer",
+      "category": "Kategorie",
+      "adults": "Erwachsene",
+      "children": "Kinder",
+      "breakfast": "Frühstück",
+      "breakfastCount": "Frühstück (Personen)",
+      "persons": "Personen",
+      "status": "Status",
+      "source": "Quelle",
+      "company": "Firma",
+      "pricelist": "Preisliste",
+      "externalRef": "Portal-Nummer",
+      "notes": "Notiz",
+      "stayNotes": "Hinweis zum Zimmer",
+      "specialRequests": "Wünsche",
+      "deposit": "Anzahlung",
+      "depositDue": "fällig am",
+      "optionExpires": "Option bis",
+      "cancelReason": "Stornogrund",
+      "fee": "Gebühr"
+    },
+    "warnings": {
+      "oos": "Zimmer {room} ist eingeschränkt ({reason}) vom {from} bis {to}.",
+      "oosShort": "Zimmer eingeschränkt: {reason}",
+      "noPrice": "Kein Preis aus der Preisliste für {dates}; bitte von Hand eintragen.",
+      "guestBlocked": "Achtung, Sperrvermerk: {reason}"
+    },
+    "dialog": {
+      "title": "Neue Reservierung",
+      "guest": "Gast",
+      "guestSearch": "Gast suchen: Name, E-Mail, Ort oder Telefon",
+      "changeGuest": "Anderer Gast",
+      "createGuest": "Neuen Gast anlegen",
+      "createGuestNamed": "„{name}“ als neuen Gast anlegen",
+      "searchInstead": "Stattdessen suchen",
+      "blocked": "Sperrvermerk",
+      "guestCompany": "Firma des Gastes ({name})",
+      "prices": "Preis je Nacht ({nights} Nächte)",
+      "priceFor": "Preis für {date}",
+      "noNights": "Bitte Anreise und Abreise wählen.",
+      "missingPrices": "Für einige Nächte gibt es keinen Preis aus einer Preisliste.",
+      "breakfastHint": "Frühstück ist ein eigener Artikel und wird mit dem Tagesabschluss gebucht (ab M4).",
+      "submit": "Reservierung anlegen ({total})"
+    },
+    "detail": {
+      "summary": "{arrival} – {departure} · {rooms} Zimmer · {kind}",
+      "toPlan": "Zum Zimmerplan",
+      "nationality": "Staatsangehörigkeit {nationality} · Sprache {language}",
+      "booking": "Buchung",
+      "pricelistHint": "„automatisch“ nimmt je Nacht die passende Liste; eine feste Liste wird nicht von Messewochen überschrieben.",
+      "stayTitle": "Zimmer {n}: {room} · {category}",
+      "stayCancelled": "Dieses Zimmer ist storniert.",
+      "saveStay": "Zimmer speichern",
+      "nights": "Preis je Nacht",
+      "savePrices": "Preise speichern",
+      "stayTotal": "Summe Zimmer",
+      "cancelStay": "Dieses Zimmer stornieren",
+      "cancelStayConfirm": "Dieses Zimmer wirklich stornieren? Die übrigen Zimmer bleiben gebucht.",
+      "addStay": "Zimmer hinzufügen",
+      "persons": "{adults} Erw., {children} Kinder",
+      "breakfast": "Frühstück {count}",
+      "status": "Status",
+      "optionUntil": "Option bis {day}",
+      "cancelledInfo": "Storniert: {reason}. Gebühr {fee} € (wird mit M5 auf das Konto gebucht).",
+      "noShowInfo": "No-Show. Gebühr {fee} € (wird mit M5 auf das Konto gebucht).",
+      "cancelProposal": "Noch {days} Tage bis zur Anreise. Vorschlag nach den Stornobedingungen: {fee} €.",
+      "feeHint": "Vorschlag nach den Bedingungen; änderbar",
+      "terms": "Stornobedingungen",
+      "termsFrom": "aus der Preisliste {name} (Stand der Buchung)",
+      "noTermsText": "Kein Text hinterlegt.",
+      "noTerms": "Keine Stornobedingungen (keine Preisliste).",
+      "history": "Verlauf"
+    },
+    "actions": {
+      "confirm": "Bestätigen",
+      "setOption": "Als Option",
+      "extendOption": "Option verlängern",
+      "noShow": "No-Show",
+      "noShowConfirm": "Als No-Show markieren? Die Zimmer werden freigegeben.",
+      "cancel": "Stornieren …",
+      "cancelNow": "Jetzt stornieren",
+      "cancelConfirm": "Reservierung wirklich stornieren? Die Zimmer werden sofort frei.",
+      "recalculate": "Preise neu berechnen",
+      "recalculateConfirm": "Alle Preise neu aus der Preisliste berechnen? Von Hand gesetzte Preise werden überschrieben."
+    },
+    "plan": {
+      "title": "Zimmerplan",
+      "description": "Ziehen verschiebt, Ziehen am Rand verlängert oder verkürzt, Markieren freier Felder legt eine Reservierung an.",
+      "toolbar": "Zimmerplan-Werkzeuge",
+      "back": "Zurück",
+      "forward": "Vor",
+      "today": "Heute",
+      "jump": "Springe zu Datum",
+      "zoom": "Zoom",
+      "zooms": {
+        "week": "1 Woche",
+        "twoWeeks": "2 Wochen",
+        "month": "1 Monat",
+        "quarter": "3 Monate"
+      },
+      "loading": "lädt …",
+      "unassigned": "nicht zugeteilt",
+      "legend": "Legende",
+      "help": "Klick öffnet die Reservierung · ! = Nacht ohne Preis",
+      "nights": "{n} Nächte"
     }
   }
 }

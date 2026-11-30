@@ -30,7 +30,12 @@ export interface PricelistView extends PricelistRow {
 
 export function listPricelists(ctx: ServiceContext): PricelistRow[] {
   requireAuthenticated(ctx);
-  return ctx.tx.select().from(pricelists).orderBy(asc(pricelists.kind), asc(pricelists.name)).all();
+  const order: Record<PricelistRow['kind'], number> = { standard: 0, event: 1, company: 2 };
+  return ctx.tx
+    .select()
+    .from(pricelists)
+    .all()
+    .sort((a, b) => order[a.kind] - order[b.kind] || a.name.localeCompare(b.name, 'de'));
 }
 
 export function getPricelistUnchecked(tx: Tx, id: string): PricelistRow {

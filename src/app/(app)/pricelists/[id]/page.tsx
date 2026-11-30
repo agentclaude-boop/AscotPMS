@@ -209,6 +209,9 @@ export default async function PricelistPage({ params, searchParams }: { params: 
               <div className="num">{c.priceCents === null ? <span className="text-muted">{'–'}</span> : centsToInput(c.priceCents)}</div>
             </div>
           ))}
+          {Array.from({ length: (7 - ((lead + calendar.length) % 7)) % 7 }, (_, i) => (
+            <div key={`trail-${i}`} className="bg-white" />
+          ))}
         </div>
       </Section>
 

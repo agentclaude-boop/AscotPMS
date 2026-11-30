@@ -9,6 +9,7 @@ import { companies, guests, guestSortName, normalizeSearch, type CompanyRow, typ
 import { getPricelistUnchecked, type CancellationSnapshot } from '@/modules/pricelists';
 import { listBlocksUnchecked, listCategoriesUnchecked, listRoomsUnchecked, nightUsage, type NightUsage, type RoomBlockRow } from '@/modules/rooms';
 import { parseReservationNumber, readHotelDate, reservationCodeFormatter } from '@/modules/settings';
+import { userDisplayNames } from '@/modules/users';
 import { reservations, stays, type ReservationRow, type ReservationSource, type ReservationStatus, type StayNightPriceRow, type StayRow } from './schema';
 import { nightPricesOf, staysOf } from './service';
 
@@ -409,4 +410,29 @@ export function bookingJournal(ctx: ServiceContext, filter: { fromIso?: string; 
     })
     .filter((e) => !filter.source || e.source === filter.source)
     .slice(0, filter.limit ?? 500);
+}
+
+// ---------------------------------------------------------------------------
+// Verlauf einer Reservierung
+// ---------------------------------------------------------------------------
+
+export interface HistoryEntry {
+  id: string;
+  at: string;
+  userName: string | null;
+  entityType: string;
+  action: string;
+  before: unknown;
+  after: unknown;
+}
+
+export function reservationHistory(ctx: ServiceContext, id: string): HistoryEntry[] {
+  requireAuthenticated(ctx);
+  const tx = ctx.tx;
+  const names = userDisplayNames(tx);
+  const stayIds = staysOf(tx, id).map((s) => s.id);
+  const rows = [queryAudit(tx, { entityType: 'reservation', entityId: id, limit: 500 }), ...stayIds.map((s) => queryAudit(tx, { entityType: 'stay', entityId: s, limit: 500 }))].flat();
+  return rows
+    .sort((a, b) => b.at.localeCompare(a.at) || b.id.localeCompare(a.id))
+    .map((r) => ({ id: r.id, at: r.at, userName: r.userId ? (names.get(r.userId) ?? null) : null, entityType: r.entityType, action: r.action, before: r.before, after: r.after }));
 }

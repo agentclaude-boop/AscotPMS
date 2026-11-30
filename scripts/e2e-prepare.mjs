@@ -6,4 +6,4 @@ import path from 'node:path';
 const dir = path.resolve(process.env.ASCOT_DATA_DIR ?? '.e2e-data');
 if (!dir.endsWith('.e2e-data')) throw new Error(`Unerwarteter E2E-Datenordner: ${dir}`);
 fs.rmSync(dir, { recursive: true, force: true });
-execSync('pnpm exec tsx scripts/seed.ts --test-users', { stdio: 'inherit', env: { ...process.env, ASCOT_DATA_DIR: dir } });
+execSync('pnpm exec tsx scripts/seed.ts --test-users --demo', { stdio: 'inherit', env: { ...process.env, ASCOT_DATA_DIR: dir } });
