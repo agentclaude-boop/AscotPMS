@@ -63,10 +63,13 @@ export function requireWindows(dryRun) {
   process.exit(1);
 }
 
-export function requireNode22() {
+/** Unterstützt: Node.js 24 LTS (empfohlen) und 22 LTS (D-053). */
+export const SUPPORTED_NODE_MAJORS = [24, 22];
+
+export function requireSupportedNode() {
   const major = Number(process.versions.node.split('.')[0]);
-  if (major !== 22) {
-    console.error(`Node.js 22 LTS wird benötigt, gefunden: ${process.versions.node}`);
+  if (!SUPPORTED_NODE_MAJORS.includes(major)) {
+    console.error(`Node.js 24 LTS (oder 22 LTS) wird benötigt, gefunden: ${process.versions.node}`);
     process.exit(1);
   }
 }

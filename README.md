@@ -4,7 +4,7 @@ Hotelverwaltung für das Hotel Ascot Remscheid. Fachliche Grundlage: `CLAUDE.md`
 
 ## Entwicklung
 
-Voraussetzungen: Node.js 22, pnpm 10.
+Voraussetzungen: Node.js 24 LTS (22 LTS geht auch, D-053), pnpm 10.
 
 ```bash
 pnpm install

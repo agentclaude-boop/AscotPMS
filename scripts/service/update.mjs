@@ -1,8 +1,8 @@
 // pnpm service:update – neuen Stand einspielen: Sicherung → Stand holen → Build → Migrationen → Dienst neu starten.
-import { dataDir, loadService, parseFlags, requireNode22, requireWindows, sh, step } from './lib.mjs';
+import { dataDir, loadService, parseFlags, requireSupportedNode, requireWindows, sh, step } from './lib.mjs';
 
 const flags = parseFlags();
-requireNode22();
+requireSupportedNode();
 requireWindows(flags.dryRun);
 const env = { ASCOT_DATA_DIR: dataDir() };
 

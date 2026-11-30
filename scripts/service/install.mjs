@@ -1,9 +1,9 @@
 // pnpm build:service – richtet AscotPMS auf dem Rezeptions-PC als Windows-Dienst ein.
 // Als Administrator ausführen. Zum Prüfen ohne Änderungen: pnpm build:service -- --dry-run
-import { dataDir, ensureDataDir, loadService, parseFlags, readConfig, requireNode22, requireWindows, runPowerShell, sh, shortcutScript, step } from './lib.mjs';
+import { dataDir, ensureDataDir, loadService, parseFlags, readConfig, requireSupportedNode, requireWindows, runPowerShell, sh, shortcutScript, step } from './lib.mjs';
 
 const flags = parseFlags();
-requireNode22();
+requireSupportedNode();
 requireWindows(flags.dryRun);
 const dir = dataDir();
 const env = { ASCOT_DATA_DIR: dir };
