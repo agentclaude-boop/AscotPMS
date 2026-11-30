@@ -43,6 +43,13 @@
       "when": 1796001037102,
       "tag": "0005_m2_guests",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1796001139774,
+      "tag": "0006_m2_pricelists",
+      "breakpoints": true
     }
   ]
 }

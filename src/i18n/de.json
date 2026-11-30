@@ -50,7 +50,16 @@
     "articleCodeTaken": "Dieser Artikel-Code ist schon vergeben.",
     "amount": "Betrag in Euro, z. B. 12,50",
     "splitPercent": "Anteil zwischen 0 und 100 %",
-    "splitSameTax": "Der zweite Steuersatz muss sich vom ersten unterscheiden."
+    "splitSameTax": "Der zweite Steuersatz muss sich vom ersten unterscheiden.",
+    "validTo": "Das Ende darf nicht vor dem Beginn liegen.",
+    "priority": "Ganze Zahl von 0 bis 1000",
+    "companyRequired": "Eine Firmenpreisliste braucht eine Firma.",
+    "days": "Anzahl Tage von 0 bis 365",
+    "periodRange": "Das Ende darf nicht vor dem Beginn liegen.",
+    "weekdays": "Mindestens ein Wochentag",
+    "minStay": "1 bis 60 Nächte oder leer",
+    "periodOverlap": "Für diese Kategorie gibt es in dem Zeitraum an diesen Wochentagen schon einen Preis. Bitte die Massenänderung nutzen oder die bestehende Periode ändern.",
+    "categoriesRequired": "Mindestens eine Kategorie wählen"
   },
   "app": {
     "name": "AscotPMS",

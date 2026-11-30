@@ -44,10 +44,10 @@ const articleSchema = z
       .regex(/^[A-Z0-9_-]{1,16}$/),
     name: z.string().trim().min(1).max(80),
     category: z.enum(ARTICLE_CATEGORIES),
-    price: z.union([z.literal(''), z.string(), z.number(), z.null()]),
+    price: z.union([z.literal(''), z.string(), z.number(), z.null()]).optional(),
     taxCode: z.enum(TAX_CODES),
-    splitTaxCode: z.union([z.literal(''), z.null(), z.enum(TAX_CODES)]).transform((v) => v || null),
-    splitPercent: z.union([z.literal(''), z.null(), z.string(), z.number()]),
+    splitTaxCode: z.union([z.literal(''), z.null(), z.enum(TAX_CODES)]).optional().transform((v) => v || null),
+    splitPercent: z.union([z.literal(''), z.null(), z.string(), z.number()]).optional(),
     invoiceText: z.string().trim().max(200).default(''),
     postingRule: z.enum(POSTING_RULES),
     freePrice: bool.default(false),
@@ -56,7 +56,7 @@ const articleSchema = z
   })
   .transform((v, issue) => {
     let priceCents: number | null = null;
-    if (v.price !== '' && v.price !== null) {
+    if (v.price !== '' && v.price !== null && v.price !== undefined) {
       priceCents = typeof v.price === 'number' ? v.price : parseEuro(v.price);
       if (priceCents === null || priceCents < 0) issue.addIssue({ code: 'custom', path: ['price'], message: 'price' });
     }

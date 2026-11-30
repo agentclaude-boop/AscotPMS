@@ -13,6 +13,7 @@ export interface EventMap {
   'room.changed': { roomId: string };
   'article.changed': { articleId: string };
   'guest.changed': { guestId: string };
+  'pricelist.changed': { pricelistId: string };
 }
 
 export type EventName = keyof EventMap;

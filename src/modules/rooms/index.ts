@@ -25,4 +25,5 @@ export {
 export { seedRooms, seedCategories, ROOM_NUMBERS, DEFAULT_CATEGORIES } from './seed';
 export { ROOMS_PERMISSIONS } from './permissions';
 export { ROOMS_EVENTS } from './events';
+export { rooms, roomCategories } from './schema';
 export type { RoomRow, RoomCategoryRow, RoomBlockRow } from './schema';
