@@ -49,3 +49,13 @@ export function formText(formData: FormData, name: string): string {
 export function formObject(formData: FormData, names: readonly string[]): Record<string, string> {
   return Object.fromEntries(names.map((n) => [n, formText(formData, n)]));
 }
+
+/** Häkchen: vorhanden = true. */
+export function formFlag(formData: FormData, name: string): boolean {
+  return formData.get(name) !== null;
+}
+
+/** Summe gesetzter Bits aus mehreren Häkchen gleichen Namens (z. B. Wochentage). */
+export function formMask(formData: FormData, name: string): number {
+  return formData.getAll(name).reduce<number>((mask, v) => mask | Number(v), 0);
+}

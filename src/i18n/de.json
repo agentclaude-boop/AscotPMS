@@ -84,13 +84,22 @@
     "saved": "Gespeichert.",
     "edit": "Bearbeiten",
     "yes": "ja",
-    "no": "nein"
+    "no": "nein",
+    "created": "Angelegt.",
+    "delete": "Löschen",
+    "search": "Suchen",
+    "cancel": "Abbrechen",
+    "close": "Schließen",
+    "back": "Zurück",
+    "total": "Summe",
+    "none": "keine"
   },
   "nav": {
     "label": "Hauptnavigation",
     "groups": {
       "work": "Betrieb",
-      "administration": "Verwaltung"
+      "administration": "Verwaltung",
+      "masterData": "Stammdaten"
     },
     "cockpit": "Cockpit",
     "rooms": "Zimmer",
@@ -99,11 +108,22 @@
     "roles": "Rollen und Rechte",
     "backup": "Sicherung",
     "audit": "Änderungsprotokoll",
-    "health": "Systemstatus"
+    "health": "Systemstatus",
+    "plan": "Zimmerplan",
+    "reservations": "Reservierungen",
+    "availability": "Kategoriespiegel",
+    "journal": "Buchungsjournal",
+    "pricelists": "Preislisten",
+    "articles": "Artikel",
+    "companies": "Firmen",
+    "taxRates": "Steuersätze",
+    "numberRanges": "Nummernkreise"
   },
   "shell": {
     "hotelDate": "Hoteldatum",
-    "logout": "Abmelden"
+    "logout": "Abmelden",
+    "search": "Reservierung suchen",
+    "searchPlaceholder": "Suche: Name, Nummer, Portal-Nr. ( / )"
   },
   "login": {
     "subtitle": "Bitte melden Sie sich an.",
@@ -285,11 +305,11 @@
   },
   "rooms": {
     "title": "Zimmer",
-    "description": "{count} Zimmer. Jedes Zimmer ist in jeder Kategorie belegbar; die Kategorie wird an der Reservierung gewählt.",
+    "description": "{count} aktive Zimmer. Jedes Zimmer ist in jeder Kategorie belegbar; die Kategorie wird an der Reservierung gewählt.",
     "rooms": "Zimmer",
     "categories": "Kategorien",
-    "missingHint": "Etage, Betten und Zustellbett werden ergänzt, sobald die Angaben vorliegen (OQ-22). Bearbeiten folgt mit M2.",
-    "categoriesHint": "Die Liste ist ab M2 in den Einstellungen änderbar.",
+    "missingHint": "Etage, Betten und Zustellbett ergänzen, sobald die Angaben vorliegen (OQ-22).",
+    "categoriesHint": "Kategorien werden nicht gelöscht, nur deaktiviert.",
     "active": "aktiv",
     "inactive": "inaktiv",
     "fields": {
@@ -300,8 +320,33 @@
       "status": "Status",
       "code": "Code",
       "name": "Name",
-      "occupancy": "Belegung"
-    }
+      "occupancy": "Belegung",
+      "features": "Ausstattung",
+      "sortOrder": "Sortierung"
+    },
+    "addCategory": "Kategorie anlegen",
+    "blocks": "Sperren",
+    "blocksHint": "OOO: nicht verkaufbar, im Zimmerplan schraffiert. OOS: eingeschränkt, Buchung nur mit Warnung. Von und bis sind die erste und letzte gesperrte Nacht.",
+    "noBlocks": "Keine Sperren.",
+    "blockPeriod": "Nächte",
+    "blockType": "Art",
+    "blockReason": "Grund",
+    "blockTypes": {
+      "ooo": "OOO nicht verkaufbar",
+      "oos": "OOS eingeschränkt"
+    },
+    "release": "Aufheben",
+    "releaseConfirm": "Sperre aufheben? Die Nächte werden sofort buchbar.",
+    "addBlock": "Sperre anlegen",
+    "blockFrom": "erste Nacht",
+    "blockTo": "letzte Nacht",
+    "blockCreated": "Sperre angelegt.",
+    "blockReleased": "Sperre aufgehoben.",
+    "editTitle": "Zimmer {number}",
+    "back": "Zurück zu den Zimmern",
+    "unknown": "nicht angegeben",
+    "featuresHint": "Durch Komma getrennt, z. B. Balkon, Badewanne",
+    "activeLabel": "Zimmer ist aktiv (buchbar)"
   },
   "backup": {
     "title": "Sicherung",
@@ -409,7 +454,17 @@
       "room": "Zimmer",
       "room_category": "Kategorie",
       "hotel_date": "Hoteldatum",
-      "backup": "Sicherung"
+      "backup": "Sicherung",
+      "tax_rate": "Steuersatz",
+      "number_range": "Nummernkreis",
+      "room_block": "Sperre",
+      "article": "Artikel",
+      "guest": "Gast",
+      "company": "Firma",
+      "pricelist": "Preisliste",
+      "pricelist_period": "Preisperiode",
+      "reservation": "Reservierung",
+      "stay": "Aufenthalt"
     },
     "actions": {
       "create": "angelegt",
@@ -421,7 +476,212 @@
       "deactivate": "deaktiviert",
       "password_reset": "Passwort zurückgesetzt",
       "password_change": "Passwort geändert",
-      "run": "ausgeführt"
+      "run": "ausgeführt",
+      "release": "aufgehoben",
+      "copy": "kopiert",
+      "set_prices": "Preise gesetzt",
+      "delete": "gelöscht",
+      "move_stay": "verschoben",
+      "resize_stay": "verlängert/verkürzt",
+      "update_stay": "Aufenthalt geändert",
+      "add_stay": "Zimmer hinzugefügt",
+      "cancel_stay": "Zimmer storniert",
+      "recalculate_prices": "Preise neu berechnet",
+      "confirm": "bestätigt",
+      "set_option": "Option gesetzt",
+      "extend_option": "Option verlängert",
+      "cancel": "storniert",
+      "no_show": "No-Show"
+    }
+  },
+  "weekdays": {
+    "label": "Wochentage",
+    "all": "alle Tage",
+    "short": {
+      "mo": "Mo",
+      "tu": "Di",
+      "we": "Mi",
+      "th": "Do",
+      "fr": "Fr",
+      "sa": "Sa",
+      "su": "So"
+    }
+  },
+  "taxCodes": {
+    "reduced": "ermäßigt (7 %)",
+    "standard": "regulär (19 %)",
+    "zero": "ohne Umsatzsteuer"
+  },
+  "taxRates": {
+    "title": "Steuersätze",
+    "description": "Prozentsätze je Steuercode mit Gültigkeit. Artikel verweisen auf den Code; berechnet wird mit dem Satz, der am Leistungstag gilt.",
+    "list": "Sätze",
+    "code": "Steuercode",
+    "rate": "Satz in %",
+    "validFrom": "gültig ab",
+    "validTo": "gültig bis",
+    "label": "Bezeichnung",
+    "open": "offen",
+    "newRate": "Neuer Satz ab Datum",
+    "newRateHint": "Zum Beispiel bei einer Steueränderung. Der bisherige Satz endet am Vortag; ältere Zeiträume bleiben unverändert.",
+    "add": "Satz anlegen",
+    "confirm": "Neuen Steuersatz wirklich anlegen? Er gilt ab dem gewählten Datum für alle Artikel dieses Codes."
+  },
+  "numberRanges": {
+    "title": "Nummernkreise",
+    "description": "Format und nächste Nummer. Die nächste Nummer kann nicht verkleinert werden.",
+    "preview": "Nächste Nummer: {single} (einzeln) bzw. {multi} (Sammelreservierung)",
+    "confirm": "Nummernkreis wirklich ändern?",
+    "format": "Format",
+    "formatHint": "{type} Kennbuchstabe, {n} Zahl, {n:5} mit Nullen, {YYYY} Jahr",
+    "nextNumber": "Nächste Nummer",
+    "letters": "Kennbuchstaben der Reservierungsarten",
+    "lettersHint": "Die Zahl einer Reservierung bleibt immer gleich; der Buchstabe zeigt die Art.",
+    "keys": {
+      "reservation": "Reservierungen"
+    }
+  },
+  "reservationKinds": {
+    "single": "Einzelreservierung",
+    "multi": "Sammelreservierung",
+    "group": "Gruppe"
+  },
+  "articles": {
+    "title": "Artikel",
+    "description": "Verkaufbare Leistungen. Der Rechnungstext erscheint nur bei diesem Artikel auf der Rechnung. Artikel werden nicht gelöscht, nur deaktiviert.",
+    "list": "Alle Artikel",
+    "fields": {
+      "code": "Code",
+      "name": "Name",
+      "category": "Kategorie",
+      "price": "Preis",
+      "taxCode": "Steuer",
+      "splitTaxCode": "Zweiter Steuersatz",
+      "splitPercent": "Anteil zweiter Satz in %",
+      "postingRule": "Buchung",
+      "invoiceText": "Rechnungstext",
+      "sortOrder": "Sortierung",
+      "freePrice": "Preis und Text beim Buchen eingeben",
+      "active": "aktiv",
+      "status": "Status"
+    },
+    "priceHint": "Leer = Preis fehlt noch",
+    "noSplit": "keine Aufteilung",
+    "invoiceTextHint": "Erscheint nur bei diesem Artikel auf der Rechnung",
+    "fromPricelist": "aus Preisliste",
+    "free": "frei",
+    "priceMissing": "fehlt",
+    "splitText": "davon {share} zu {code}",
+    "newArticle": "Neuer Artikel",
+    "create": "Artikel anlegen",
+    "back": "Zurück zu den Artikeln"
+  },
+  "articleCategories": {
+    "lodging": "Logis",
+    "breakfast": "Frühstück",
+    "fnb": "F&B",
+    "parking": "Parken",
+    "other": "Sonstiges",
+    "misc": "Diverses"
+  },
+  "postingRules": {
+    "manual": "von Hand",
+    "per_night": "je Nacht",
+    "per_person_per_night": "je Person und Nacht"
+  },
+  "companies": {
+    "title": "Firmen",
+    "description": "Firmenkunden mit Anschrift, USt-IdNr. und Zahlungsbedingung. Profil mit Umsatz und Ansprechpartnern folgt mit M3.",
+    "search": "Firma suchen",
+    "empty": "Keine Firmen gefunden.",
+    "newCompany": "Neue Firma",
+    "create": "Firma anlegen",
+    "back": "Zurück zu den Firmen",
+    "pricelists": "Firmenpreislisten",
+    "pricelistsHint": "Eine Firmenpreisliste greift automatisch, wenn die Reservierung diese Firma hat.",
+    "noPricelist": "Keine Firmenpreisliste. Anlegen unter Preislisten mit Art „Firma“.",
+    "fields": {
+      "name": "Name",
+      "street": "Straße",
+      "zip": "PLZ",
+      "city": "Ort",
+      "country": "Land",
+      "vatId": "USt-IdNr.",
+      "customerNumber": "Kundennummer",
+      "billingEmail": "Rechnungs-E-Mail",
+      "costCenter": "Kostenstelle",
+      "paymentTerms": "Zahlungsbedingung",
+      "notes": "Notizen"
+    }
+  },
+  "pricelistKinds": {
+    "standard": "Standard",
+    "company": "Firma",
+    "event": "Messe/Ereignis"
+  },
+  "feeRules": {
+    "none": "keine Gebühr",
+    "first_night": "erste Nacht",
+    "percent": "Prozent des Logis"
+  },
+  "pricelists": {
+    "title": "Preislisten",
+    "description": "Preise je Kategorie und Nacht (brutto). Gelten mehrere Listen, gewinnt die höchste Priorität; so schlägt eine Messewoche den Standard.",
+    "empty": "Noch keine Preisliste. Ohne Preisliste wird der Preis bei jeder Reservierung von Hand eingetragen.",
+    "open": "offen",
+    "newList": "Neue Preisliste",
+    "create": "Preisliste anlegen",
+    "back": "Zurück zu den Preislisten",
+    "head": "Kopf und Bedingungen",
+    "periods": "Perioden",
+    "periodsHint": "Je Kategorie ein Preis für Zeitraum und Wochentage. Überschneidungen sind nicht erlaubt; für größere Änderungen die Massenänderung nutzen.",
+    "noPeriods": "Noch keine Perioden.",
+    "deleteConfirm": "Periode löschen?",
+    "addPeriod": "Periode hinzufügen",
+    "bulk": "Massenänderung",
+    "bulkHint": "Setzt den Preis für Zeitraum, Wochentage und Kategorien; bestehende Perioden werden passend geteilt.",
+    "bulkApply": "Preise setzen",
+    "bulkConfirm": "Preise für den Zeitraum wirklich setzen?",
+    "categories": "Kategorien",
+    "calendar": "Kalender",
+    "calendarHint": "Preise dieser Liste je Tag (ohne Mindestaufenthalt).",
+    "month": "Monat",
+    "show": "Anzeigen",
+    "prevMonth": "Vormonat",
+    "nextMonth": "Nächster Monat",
+    "copy": "Kopieren",
+    "copyHint": "Die Kopie übernimmt alle Perioden und ist zunächst inaktiv.",
+    "copyName": "{name} (Kopie)",
+    "companyHint": "Nur bei Art „Firma“",
+    "noCompany": "keine",
+    "validToHint": "leer = unbegrenzt",
+    "priorityHint": "Höher gewinnt, z. B. Standard 10, Messe 50",
+    "freeCancelHint": "leer = keine kostenfreie Stornierung",
+    "termsHint": "Erscheint auf Bestätigungen; wird bei der Buchung an die Reservierung kopiert.",
+    "periodAdded": "Periode hinzugefügt.",
+    "periodDeleted": "Periode gelöscht.",
+    "pricesSet": "Preise gesetzt.",
+    "fields": {
+      "name": "Name",
+      "kind": "Art",
+      "company": "Firma",
+      "validFrom": "gültig ab",
+      "validTo": "gültig bis",
+      "priority": "Priorität",
+      "active": "aktiv",
+      "freeCancelDays": "Kostenfrei bis Tage vor Anreise",
+      "lateCancelRule": "Danach Stornogebühr",
+      "percent": "Prozent",
+      "noshowRule": "No-Show-Gebühr",
+      "cancellationTerms": "Stornobedingungen (Text)",
+      "validity": "Gültigkeit",
+      "status": "Status",
+      "category": "Kategorie",
+      "period": "Zeitraum",
+      "price": "Preis je Nacht",
+      "minStay": "Mindestnächte",
+      "from": "von",
+      "to": "bis"
     }
   }
 }
