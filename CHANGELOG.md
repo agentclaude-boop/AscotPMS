@@ -18,5 +18,11 @@ Format: je Meilenstein ein Abschnitt, neueste oben. Der Git-Tag steht in Klammer
 - Windows-Dienst: `pnpm build:service` (Datenordner, Build, Datenbank, Erst-Admin, Dienst mit Autostart, Desktop-Verknüpfung im App-Modus), `pnpm service:update`, `pnpm service:uninstall`, jeweils mit `--dry-run`.
 - Oberflächentexte vollständig in `src/i18n/de.json`.
 
+### Nach der ersten Abnahme
+- Installation unter Windows ohne Compiler (D-054), Node.js 24 LTS empfohlen (D-053), keine Telemetrie von Next.js (D-055).
+- Verknüpfung zusätzlich im Startmenü; neuer Befehl `pnpm service:shortcut`.
+- Dienst-Skripte bleiben bei unvollständiger Installation oder gestopptem Dienst nicht mehr hängen.
+- Abnahme A–F bestanden, G (Autostart nach Neustart) offen.
+
 ### Entscheidungen
-- D-028 bis D-052 in `docs/DECISIONS.md`, darunter D-042 (Meldescheine ohne Löschjob) und D-043 (Abnahme des Dienstes auf Windows).
+- D-028 bis D-055 in `docs/DECISIONS.md`, darunter D-042 (Meldescheine ohne Löschjob) und D-043 (Abnahme des Dienstes auf Windows).
