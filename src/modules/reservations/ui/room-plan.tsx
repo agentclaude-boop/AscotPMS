@@ -417,12 +417,13 @@ function StayBar({
       {canWrite ? <span onPointerDown={(e) => onResizeStart(e, stay, 'start')} className="absolute inset-y-0 left-0 w-2 cursor-ew-resize" aria-hidden data-testid={`resize-start-${stay.code}`} /> : null}
       <button
         type="button"
-        {...listeners}
-        {...attributes}
+        // Nur mit Schreibrecht ziehbar; sonst ein normaler Knopf zum Öffnen (kein aria-disabled).
+        {...(canWrite ? listeners : {})}
+        {...(canWrite ? attributes : {})}
         onClick={onOpen}
         onPointerDown={(e) => {
           e.stopPropagation();
-          listeners?.onPointerDown?.(e);
+          if (canWrite) listeners?.onPointerDown?.(e);
         }}
         title={label}
         aria-label={label}

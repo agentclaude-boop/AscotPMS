@@ -31,7 +31,7 @@ test('Admin ändert Firmendaten, das Audit zeigt Vorher/Nachher', async ({ page 
   await login(page, 'admin');
   await expect(page.getByRole('heading', { name: 'Cockpit' })).toBeVisible();
   await expect(page.getByTestId('current-user')).toContainText('Test Admin');
-  await expect(page.getByTestId('room-count')).toHaveText('40');
+  await expect(page.getByTestId('free-tonight')).toHaveText('40');
 
   await page.getByRole('link', { name: 'Firmendaten', exact: true }).click();
   await page.getByLabel('Telefon').fill('02191 123456');

@@ -319,7 +319,9 @@ export default async function ReservationPage({ params }: { params: Promise<{ id
             </div>
             {r.status === 'option' ? <p className="mb-2 text-sm">{t('reservations.detail.optionUntil', { day: r.optionExpires ? formatDay(r.optionExpires) : '–' })}</p> : null}
             {r.status === 'cancelled' ? (
-              <p className="mb-2 text-sm">{t('reservations.detail.cancelledInfo', { reason: r.cancelReason, fee: centsToInput(r.cancellationFeeCents ?? 0) })}</p>
+              <p role="status" className="mb-2 rounded-md bg-danger-soft px-3 py-2 text-sm text-danger" data-testid="cancelled-info">
+                {t('reservations.detail.cancelledInfo', { at: r.cancelledAt ? formatDateTime(r.cancelledAt) : '–', reason: r.cancelReason, fee: centsToInput(r.cancellationFeeCents ?? 0) })}
+              </p>
             ) : null}
             {r.status === 'no_show' ? <p className="mb-2 text-sm">{t('reservations.detail.noShowInfo', { fee: centsToInput(r.noshowFeeCents ?? 0) })}</p> : null}
             {canWrite ? (

@@ -854,7 +854,7 @@
       "breakfast": "Frühstück {count}",
       "status": "Status",
       "optionUntil": "Option bis {day}",
-      "cancelledInfo": "Storniert: {reason}. Gebühr {fee} € (wird mit M5 auf das Konto gebucht).",
+      "cancelledInfo": "Storniert am {at}: {reason}. Die Zimmer sind wieder frei. Gebühr {fee} € (wird mit M5 auf das Konto gebucht).",
       "noShowInfo": "No-Show. Gebühr {fee} € (wird mit M5 auf das Konto gebucht).",
       "cancelProposal": "Noch {days} Tage bis zur Anreise. Vorschlag nach den Stornobedingungen: {fee} €.",
       "feeHint": "Vorschlag nach den Bedingungen; änderbar",
