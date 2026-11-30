@@ -1,0 +1,29 @@
+{
+  "errors": {
+    "permissionDenied": "Dafür fehlt Ihnen das Recht ({permission}).",
+    "notAuthenticated": "Bitte melden Sie sich an.",
+    "notFound": "Der Eintrag wurde nicht gefunden.",
+    "validation": "Bitte prüfen Sie die markierten Felder.",
+    "required": "Pflichtfeld",
+    "invalidValue": "Ungültiger Wert",
+    "loginInvalid": "2 bis 32 Zeichen: Kleinbuchstaben, Ziffern, Punkt, Binde- oder Unterstrich",
+    "loginTaken": "Dieser Login ist schon vergeben.",
+    "passwordTooShort": "Mindestens 8 Zeichen",
+    "passwordWrong": "Das bisherige Passwort stimmt nicht.",
+    "passwordUnchanged": "Das neue Passwort muss sich vom bisherigen unterscheiden.",
+    "passwordMismatch": "Die beiden Eingaben stimmen nicht überein.",
+    "lastAdmin": "Es muss mindestens ein aktiver Benutzer mit dem Recht „Benutzer und Rollen verwalten“ bleiben.",
+    "cannotDeactivateSelf": "Sie können sich nicht selbst deaktivieren.",
+    "unknownPermission": "Unbekanntes Recht",
+    "adminRoleNeedsUsersAdmin": "Die Rolle Admin behält immer das Recht „Benutzer und Rollen verwalten“.",
+    "countryCode": "Ländercode mit zwei Buchstaben, z. B. DE",
+    "email": "Keine gültige E-Mail-Adresse",
+    "vatId": "Format: Ländercode und Nummer, z. B. DE123456789",
+    "iban": "Keine gültige IBAN",
+    "bic": "BIC mit 8 oder 11 Zeichen",
+    "time": "Uhrzeit im Format HH:MM",
+    "retentionDays": "1 bis 365 Tage",
+    "absolutePath": "Vollständiger Pfad, z. B. E:\\Sicherung",
+    "unexpected": "Unerwarteter Fehler. Der Vorgang wurde nicht gespeichert. Details stehen im Protokoll."
+  }
+}
