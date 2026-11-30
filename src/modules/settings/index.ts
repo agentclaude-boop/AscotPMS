@@ -4,6 +4,7 @@ export {
   updateCompanyProfile,
   missingCompanyFields,
   getHotelDate,
+  readHotelDate,
   getBackupConfig,
   updateBackupConfig,
   readBackupConfig,
@@ -22,7 +23,23 @@ export {
   type BackupKind,
   type RunBackupOptions,
 } from './service';
-export { seedSettings, seedHotelDate } from './seed';
+export { seedSettings, seedHotelDate, seedTaxRates, seedNumberRanges } from './seed';
+export { listTaxRates, resolveTaxRate, addTaxRate, TAX_CODES } from './tax';
+export {
+  formatNumber,
+  listNumberRanges,
+  drawNumber,
+  updateNumberRange,
+  readReservationLetters,
+  updateReservationLetters,
+  reservationCode,
+  reservationCodeFormatter,
+  parseReservationNumber,
+  DEFAULT_RESERVATION_LETTERS,
+  type NumberRangeKey,
+  type ReservationKind,
+  type ReservationLetters,
+} from './numbering';
 export { SETTINGS_PERMISSIONS } from './permissions';
 export { SETTINGS_EVENTS } from './events';
-export type { BackupRunRow } from './schema';
+export type { BackupRunRow, TaxRateRow, TaxCode, NumberRangeRow } from './schema';

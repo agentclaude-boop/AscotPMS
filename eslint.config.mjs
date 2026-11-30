@@ -28,7 +28,7 @@ export default defineConfig([
   },
   {
     // Fachlogik kennt kein Next.js und kein React (CLAUDE.md, Architektur-Regeln).
-    files: ['src/modules/*/service.ts', 'src/modules/*/seed.ts', 'src/modules/*/schema.ts', 'src/lib/**/*.ts'],
+    files: ['src/modules/*/*.ts', 'src/lib/**/*.ts'],
     ignores: ['**/*.test.ts'],
     rules: {
       'no-restricted-imports': [

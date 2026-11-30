@@ -6,10 +6,10 @@ import { createBackup, type BackupResult, type BackupTarget } from '@/lib/backup
 import type { Db, Tx } from '@/lib/db/client';
 import { newId } from '@/lib/db/columns';
 import { NotFoundError, PermissionDeniedError, ValidationError } from '@/lib/errors';
-import type { MessageKey } from '@/lib/i18n';
 import { can, requireAuthenticated, requirePermission } from '@/lib/permissions/require';
 import { runService, type Actor, type ServiceContext } from '@/lib/service/context';
 import { localDate, localTime } from '@/lib/time';
+import { fieldErrorsFrom } from '@/lib/validation';
 import { SETTINGS_PERMISSIONS } from './permissions';
 import { backupRuns, HOTEL_DATE_ROW_ID, hotelDate, settings, type BackupRunRow } from './schema';
 
@@ -27,7 +27,7 @@ export function readSetting<T>(tx: Tx, key: string): T | undefined {
   return row ? (row.value as T) : undefined;
 }
 
-function writeSetting(ctx: ServiceContext, key: string, value: unknown): void {
+export function writeSetting(ctx: ServiceContext, key: string, value: unknown): void {
   const nowIso = ctx.now().toISOString();
   const actorId = ctx.actor.kind === 'user' ? ctx.actor.userId : null;
   const existing = ctx.tx.select().from(settings).where(eq(settings.key, key)).get();
@@ -59,14 +59,6 @@ export function exportSettings(tx: Tx): Record<string, unknown> {
   );
 }
 
-function fieldErrorsFrom(error: z.ZodError, messages: Partial<Record<string, MessageKey>> = {}): Record<string, MessageKey> {
-  const result: Record<string, MessageKey> = {};
-  for (const issue of error.issues) {
-    const field = String(issue.path[0] ?? 'form');
-    result[field] ??= messages[field] ?? 'errors.invalidValue';
-  }
-  return result;
-}
 
 // ---------------------------------------------------------------------------
 // Firmendaten (Briefkopf, Rechnungsangaben)
@@ -182,7 +174,12 @@ export function updateCompanyProfile(ctx: ServiceContext, input: Record<string, 
 
 export function getHotelDate(ctx: ServiceContext): string {
   requireAuthenticated(ctx);
-  const row = ctx.tx.select().from(hotelDate).where(eq(hotelDate.id, HOTEL_DATE_ROW_ID)).get();
+  return readHotelDate(ctx.tx);
+}
+
+/** Hoteldatum ohne Rechteprüfung, für andere Services in derselben Transaktion. */
+export function readHotelDate(tx: Tx): string {
+  const row = tx.select().from(hotelDate).where(eq(hotelDate.id, HOTEL_DATE_ROW_ID)).get();
   if (!row) throw new NotFoundError('hotel_date');
   return row.businessDate;
 }

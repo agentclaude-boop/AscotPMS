@@ -120,6 +120,6 @@ describe('Hoteldatum', () => {
   it('Seed ist mehrfach ausführbar', () => {
     const db = createTestDb({ testUsers: false });
     const clock = new TestClock();
-    expect(seedBase(db, clock.now)).toEqual({ roles: 0, rooms: 0, categories: 0, settings: 0, hotelDate: false });
+    expect(seedBase(db, clock.now)).toEqual({ roles: 0, rooms: 0, categories: 0, settings: 0, hotelDate: false, taxRates: 0, numberRanges: 0 });
   });
 });

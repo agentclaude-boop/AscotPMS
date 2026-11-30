@@ -45,3 +45,38 @@ export const backupRuns = sqliteTable(
 );
 
 export type BackupRunRow = typeof backupRuns.$inferSelect;
+
+/**
+ * Steuersätze mit Gültigkeit (D-063). Artikel verweisen auf den Code; der Prozentsatz wird
+ * zum Leistungsdatum aufgelöst. Prozente in Basispunkten (700 = 7,00 %).
+ */
+export const taxRates = sqliteTable(
+  'tax_rates',
+  {
+    ...baseColumns(),
+    code: text('code', { enum: ['reduced', 'standard', 'zero'] }).notNull(),
+    percentBp: integer('percent_bp').notNull(),
+    validFrom: text('valid_from').notNull(),
+    validTo: text('valid_to'),
+    label: text('label').notNull(),
+  },
+  (t) => [index('tax_rates_code_idx').on(t.code, t.validFrom)],
+);
+
+/** Nummernkreise (D-064/D-070); Vergabe nur in einer Transaktion. */
+export const numberRanges = sqliteTable(
+  'number_ranges',
+  {
+    ...baseColumns(),
+    key: text('key').notNull(),
+    format: text('format').notNull(),
+    nextNumber: integer('next_number').notNull(),
+    yearReset: integer('year_reset', { mode: 'boolean' }).notNull().default(false),
+    lastYear: integer('last_year'),
+  },
+  (t) => [uniqueIndex('number_ranges_key_uq').on(t.key)],
+);
+
+export type TaxRateRow = typeof taxRates.$inferSelect;
+export type TaxCode = TaxRateRow['code'];
+export type NumberRangeRow = typeof numberRanges.$inferSelect;

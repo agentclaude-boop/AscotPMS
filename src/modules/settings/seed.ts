@@ -5,6 +5,8 @@ import type { ServiceContext } from '@/lib/service/context';
 import { localDate } from '@/lib/time';
 import { HOTEL_DATE_ROW_ID, hotelDate, settings } from './schema';
 import { DEFAULT_BACKUP_CONFIG, DEFAULT_COMPANY_PROFILE, SETTING_KEYS } from './service';
+export { seedTaxRates } from './tax';
+export { seedNumberRanges } from './numbering';
 
 /** Legt fehlende Einstellungen mit Standardwerten an; vorhandene bleiben unverändert. */
 export function seedSettings(ctx: ServiceContext): number {
