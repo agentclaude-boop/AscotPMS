@@ -51,7 +51,7 @@ if (flags.dryRun) {
 const config = readConfig(dir);
 const url = `http://localhost:${config.port}`;
 if (!flags.noShortcut) {
-  step('5/5 Desktop-Verknüpfung (Browser im App-Modus)');
+  step('5/5 Verknüpfungen auf dem Desktop und im Startmenü (Browser im App-Modus)');
   runPowerShell(shortcutScript(url), { dryRun: flags.dryRun });
 } else step('5/5 Verknüpfung übersprungen (--no-shortcut)');
 

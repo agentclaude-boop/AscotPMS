@@ -96,7 +96,10 @@ export async function loadService() {
   });
 }
 
-/** Desktop-Verknüpfung: Edge im App-Modus (Chrome als Ausweichweg). */
+/**
+ * Verknüpfungen auf dem öffentlichen Desktop und im Startmenü (für alle Benutzer):
+ * Edge im App-Modus, Chrome als Ausweichweg.
+ */
 export function shortcutScript(url) {
   return [
     "$ErrorActionPreference = 'Stop'",
@@ -108,15 +111,18 @@ export function shortcutScript(url) {
     ')',
     '$browser = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1',
     "if (-not $browser) { throw 'Weder Edge noch Chrome gefunden.' }",
-    '$link = Join-Path ([Environment]::GetFolderPath("CommonDesktopDirectory")) "AscotPMS.lnk"',
     '$shell = New-Object -ComObject WScript.Shell',
-    '$s = $shell.CreateShortcut($link)',
-    '$s.TargetPath = $browser',
-    `$s.Arguments = "--app=${url}"`,
-    '$s.IconLocation = "$browser,0"',
-    '$s.Description = "AscotPMS"',
-    '$s.Save()',
-    'Write-Output "Verknüpfung angelegt: $link"',
+    '$folders = @([Environment]::GetFolderPath("CommonDesktopDirectory"), [Environment]::GetFolderPath("CommonPrograms"))',
+    'foreach ($folder in $folders) {',
+    '  $link = Join-Path $folder "AscotPMS.lnk"',
+    '  $s = $shell.CreateShortcut($link)',
+    '  $s.TargetPath = $browser',
+    `  $s.Arguments = "--app=${url}"`,
+    '  $s.IconLocation = "$browser,0"',
+    '  $s.Description = "AscotPMS"',
+    '  $s.Save()',
+    '  Write-Output "Verknüpfung angelegt: $link"',
+    '}',
   ].join('\n');
 }
 

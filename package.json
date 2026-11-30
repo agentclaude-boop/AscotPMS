@@ -23,7 +23,8 @@
     "backup:now": "tsx scripts/backup-now.ts",
     "build:service": "node scripts/service/install.mjs",
     "service:update": "node scripts/service/update.mjs",
-    "service:uninstall": "node scripts/service/uninstall.mjs"
+    "service:uninstall": "node scripts/service/uninstall.mjs",
+    "service:shortcut": "node scripts/service/shortcut.mjs"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
