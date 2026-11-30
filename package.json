@@ -2,7 +2,7 @@
   "name": "ascotpms",
   "version": "0.1.0",
   "private": true,
-  "description": "Hotelverwaltungsprogramm (PMS) für das Hotel Ascot Remscheid",
+  "description": "Hotelverwaltungsprogramm (PMS) f\u00fcr das Hotel Ascot Remscheid",
   "type": "module",
   "engines": {
     "node": ">=22.18 <25"
@@ -27,10 +27,12 @@
   },
   "pnpm": {
     "onlyBuiltDependencies": [
-      "better-sqlite3",
       "esbuild",
       "sharp",
       "unrs-resolver"
+    ],
+    "ignoredBuiltDependencies": [
+      "better-sqlite3"
     ]
   },
   "dependencies": {
