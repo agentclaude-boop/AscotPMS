@@ -33,7 +33,19 @@
     "nextNumber": "Ganze Zahl ab 1",
     "nextNumberLower": "Die nächste Nummer darf nicht kleiner werden, sonst entstehen doppelte Nummern.",
     "letters": "1 bis 3 Buchstaben",
-    "lettersDistinct": "Die Kennbuchstaben müssen sich unterscheiden."
+    "lettersDistinct": "Die Kennbuchstaben müssen sich unterscheiden.",
+    "beds": "1 bis 10 Betten oder leer",
+    "roomHasFutureStays": "Zimmer {room} ist ab {from} belegt und kann nicht deaktiviert werden.",
+    "categoryCode": "1 bis 10 Großbuchstaben oder Ziffern, z. B. DZ",
+    "categoryCodeTaken": "Dieser Code ist schon vergeben.",
+    "occupancy": "1 bis 10 Personen",
+    "houseFull": "Das Haus ist ausgebucht in den Nächten {dates}.",
+    "roomInactive": "Zimmer {room} ist deaktiviert.",
+    "roomBlocked": "Zimmer {room} ist gesperrt in den Nächten {dates}.",
+    "roomOccupied": "Zimmer {room} ist schon belegt in den Nächten {dates}.",
+    "blockRange": "Das Ende darf nicht vor dem Beginn liegen.",
+    "blockConflict": "Zimmer {room} ist in den Nächten {dates} belegt; die Sperre ist so nicht möglich.",
+    "blockReleased": "Diese Sperre ist bereits aufgehoben."
   },
   "app": {
     "name": "AscotPMS",

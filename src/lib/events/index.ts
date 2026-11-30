@@ -10,6 +10,7 @@ export interface EventMap {
   'user.changed': { userId: string; action: string };
   'role.changed': { roleId: string };
   'backup.completed': { runId: string; status: 'ok' | 'failed' };
+  'room.changed': { roomId: string };
 }
 
 export type EventName = keyof EventMap;
