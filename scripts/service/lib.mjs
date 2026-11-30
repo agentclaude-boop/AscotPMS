@@ -50,7 +50,8 @@ export function step(message) {
 export function sh(command, { dryRun = false, env = {} } = {}) {
   step(command);
   if (dryRun) return;
-  execSync(command, { cwd: ROOT, stdio: 'inherit', env: { ...process.env, ...env } });
+  // Keine Telemetrie von Next.js vom Hotel-PC (D-055).
+  execSync(command, { cwd: ROOT, stdio: 'inherit', env: { ...process.env, NEXT_TELEMETRY_DISABLED: '1', ...env } });
 }
 
 export function parseFlags(argv = process.argv.slice(2)) {

@@ -12,7 +12,7 @@ pnpm db:seed -- --test-users
 pnpm dev
 ```
 
-Dann `http://localhost:3000` öffnen. Testbenutzer: `admin`, `manager`, `rezeption`, `hk`, `buchhaltung`, Passwort jeweils `ascot-test` (nur Entwicklung und Abnahme, D-049). Die Daten liegen in `./data` (anderer Ort: `ASCOT_DATA_DIR`).
+Einmalig `pnpm exec next telemetry disable` (keine Nutzungsdaten an Vercel, D-055). Dann `http://localhost:3000` öffnen. Testbenutzer: `admin`, `manager`, `rezeption`, `hk`, `buchhaltung`, Passwort jeweils `ascot-test` (nur Entwicklung und Abnahme, D-049). Die Daten liegen in `./data` (anderer Ort: `ASCOT_DATA_DIR`).
 
 | Befehl | Zweck |
 | --- | --- |

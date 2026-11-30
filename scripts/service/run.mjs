@@ -5,6 +5,7 @@ import { dataDir, ensureDataDir, readConfig, ROOT } from './lib.mjs';
 
 process.env.ASCOT_DATA_DIR ??= dataDir();
 process.env.NODE_ENV ??= 'production';
+process.env.NEXT_TELEMETRY_DISABLED = '1';
 ensureDataDir(process.env.ASCOT_DATA_DIR);
 const config = readConfig(process.env.ASCOT_DATA_DIR);
 
