@@ -12,6 +12,7 @@ export interface EventMap {
   'backup.completed': { runId: string; status: 'ok' | 'failed' };
   'room.changed': { roomId: string };
   'article.changed': { articleId: string };
+  'guest.changed': { guestId: string };
 }
 
 export type EventName = keyof EventMap;
